@@ -12,15 +12,15 @@ describe('buildMetadata', () => {
       languages: { 'pt-BR': '/', en: '/en', 'x-default': '/' },
     });
     expect(m.openGraph).toMatchObject({ locale: 'pt_BR', alternateLocale: ['en_US'], url: '/' });
-    expect(m.twitter).toMatchObject({ card: 'summary_large_image', images: ['/opengraph-image'] });
+    expect(m.twitter).toMatchObject({ card: 'summary_large_image', images: ['/opengraph-image?v=2'] });
   });
 
   it('imagens de compartilhamento usam a URL pública da página', () => {
     expect(buildMetadata('en', { page: 'project', slug: 'intraact' }).openGraph?.images).toEqual([
-      expect.objectContaining({ url: '/en/projects/intraact/opengraph-image', width: 1200, height: 630 }),
+      expect.objectContaining({ url: '/en/projects/intraact/opengraph-image?v=2', width: 1200, height: 630 }),
     ]);
     expect(buildMetadata('pt-BR', { page: 'cv' }).openGraph?.images).toEqual([
-      expect.objectContaining({ url: '/cv/opengraph-image' }),
+      expect.objectContaining({ url: '/cv/opengraph-image?v=2' }),
     ]);
   });
 

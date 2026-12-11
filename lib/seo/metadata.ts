@@ -6,6 +6,12 @@ import { alternates, SITE_URL } from '@/lib/routes';
 
 const OG_LOCALE: Record<Locale, string> = { 'pt-BR': 'pt_BR', en: 'en_US' };
 
+/**
+ * Versão da arte de compartilhamento: WhatsApp e redes guardam a imagem em cache pelo endereço.
+ * Mude quando o visual da imagem mudar, para forçar o download da nova.
+ */
+export const OG_IMAGE_VERSION = '2';
+
 /** Fábrica única de metadados: canonical no host www, hreflang recíproco, Open Graph e Twitter. */
 export function buildMetadata(lang: Locale, ref: SeoPage): Metadata {
   const { title, description } = getSeo(lang, ref);
@@ -14,7 +20,7 @@ export function buildMetadata(lang: Locale, ref: SeoPage): Metadata {
   const other: Locale = lang === 'en' ? 'pt-BR' : 'en';
   // URL pública da imagem gerada (o proxy mapeia para a rota interna [lang]); evita redirects no og:image.
   const image = {
-    url: urls[lang] === '/' ? '/opengraph-image' : `${urls[lang]}/opengraph-image`,
+    url: `${urls[lang] === '/' ? '' : urls[lang]}/opengraph-image?v=${OG_IMAGE_VERSION}`,
     width: 1200,
     height: 630,
     alt: title,

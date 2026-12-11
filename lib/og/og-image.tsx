@@ -47,9 +47,14 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
     font('SpaceGrotesk-Medium.ttf'),
     font('SpaceGrotesk-Bold.ttf'),
   ]);
-  const floor = 190;
+  const floor = 150;
   const horizon = OG_SIZE.height - floor;
   const sunSize = sun('footer').size;
+  // Como no hero do site: sol centralizado no ponto de fuga do grid, se pondo atrás do horizonte.
+  const sunVisible = Math.round(sunSize * 0.5);
+  const sunLeft = (OG_SIZE.width - sunSize) / 2;
+  const sunTop = horizon - sunVisible;
+  const glow = sunSize * 2.1;
 
   return new ImageResponse(
     (
@@ -63,8 +68,32 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
           fontFamily: 'Space Grotesk',
         }}
       >
+        {/* halo do sol */}
+        <div
+          style={{
+            position: 'absolute',
+            left: sunLeft + sunSize / 2 - glow / 2,
+            top: sunTop + sunSize / 2 - glow / 2,
+            width: glow,
+            height: glow,
+            display: 'flex',
+            backgroundImage: `radial-gradient(circle, ${c['sun-pink']}80 0%, ${c['neon-magenta']}33 35%, ${c['neon-magenta']}00 65%)`,
+          }}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={sunSvg()} width={sunSize} height={sunSize} alt="" style={{ position: 'absolute', left: 900, top: horizon - sunSize / 2 }} />
+        <img src={sunSvg()} width={sunSize} height={sunSize} alt="" style={{ position: 'absolute', left: sunLeft, top: sunTop }} />
+        {/* névoa neon sobre o horizonte */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: horizon - 70,
+            height: 70,
+            display: 'flex',
+            backgroundImage: `linear-gradient(to top, ${c['neon-magenta']}55, ${c['neon-magenta']}00)`,
+          }}
+        />
         <div
           style={{
             position: 'absolute',
@@ -81,15 +110,30 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, top: horizon - 1, height: 3, display: 'flex', backgroundColor: c['neon-magenta'] }} />
 
-        <div style={{ display: 'flex', flexDirection: 'column', padding: '64px 72px', gap: 18, maxWidth: 1000 }}>
+        {/* Texto centralizado no topo, acima do sol (como no hero). */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '44px 80px 0',
+            gap: 14,
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 36, height: 3, backgroundColor: c['neon-magenta'], display: 'flex' }} />
             <div style={{ fontSize: 22, fontWeight: 500, letterSpacing: 4, color: c['neon-cyan'], textTransform: 'uppercase' }}>{kicker}</div>
+            <div style={{ width: 36, height: 3, backgroundColor: c['neon-magenta'], display: 'flex' }} />
           </div>
           <div
             style={{
               fontFamily: 'VCR OSD Mono',
-              fontSize: 76,
+              fontSize: 72,
               fontWeight: 400,
               letterSpacing: 2,
               lineHeight: 1.05,
@@ -101,8 +145,15 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
           >
             Eduardo Drozda
           </div>
-          <div style={{ fontSize: 44, fontWeight: 700, color: c['text-primary'], lineHeight: 1.15 }}>{title}</div>
-          <div style={{ fontSize: 26, fontWeight: 500, color: c['text-secondary'], lineHeight: 1.35, maxWidth: 780 }}>{subtitle}</div>
+          {/* Título "cargo | stack" em duas linhas (sem palavra órfã); a stack em ciano. */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 38, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>
+            {title.split(' | ').map((part, i) => (
+              <div key={part} style={{ display: 'flex', color: i === 0 ? c['text-primary'] : c['neon-cyan'] }}>
+                {part}
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: c['text-secondary'], lineHeight: 1.35, maxWidth: 860 }}>{subtitle}</div>
         </div>
       </div>
     ),
