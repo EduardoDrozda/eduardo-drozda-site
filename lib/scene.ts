@@ -226,3 +226,90 @@ export function sun(variant: SceneVariant): SunSpec {
     stops: variant.startsWith('hero') ? HERO_STOPS : FOOTER_STOPS,
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* Cidade central: silhuetas na frente do sol, entre as montanhas       */
+/* ------------------------------------------------------------------ */
+
+export interface CityLayer {
+  /** Silhuetas (corpo, degraus e topos pontiagudos). */
+  fill: string;
+  /** Antenas (traço na mesma cor da camada). */
+  masts: string;
+}
+
+export interface CenterCity {
+  minX: number;
+  width: number;
+  height: number;
+  /** Camadas de trás para a frente: rosada, roxa e escura. */
+  layers: [CityLayer, CityLayer, CityLayer];
+  /** Luzes piscando no topo das antenas mais altas. */
+  beacons: Array<{ x: number; y: number }>;
+}
+
+const CENTER_CITY: Record<'hero' | 'hero-m', { span: [number, number]; minW: number; maxW: number; seed: number }> = {
+  hero: { span: [520, 920], minW: 16, maxW: 38, seed: 5 },
+  'hero-m': { span: [92, 298], minW: 7, maxW: 17, seed: 3 },
+};
+
+/**
+ * Skyline central (composição clássica synthwave): três camadas de silhuetas recortadas contra o sol,
+ * mais altas no centro (até ~75% da parte visível do sol) e baixas nas pontas, onde as encostas das
+ * montanhas ficam na frente. Usa o mesmo enquadramento (viewBox) das montanhas para alinhar.
+ */
+export function centerCityPaths(variant: 'hero' | 'hero-m'): CenterCity {
+  const c = CENTER_CITY[variant];
+  const frame = mountainPaths(variant);
+  const sunVisible = SUN_STRIPES[variant].visible;
+  const H = Math.round(sunVisible * 0.82);
+  const maxH = sunVisible * 0.75;
+  let seed = c.seed;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  const [s0, s1] = c.span;
+  const cx = (s0 + s1) / 2;
+  const half = (s1 - s0) / 2;
+  const bell = (x: number) => Math.max(0, 1 - ((x - cx) / half) ** 2);
+  const beacons: CenterCity['beacons'] = [];
+
+  const layer = (o: { widthScale: number; heightScale: number; steps: number; spires: number; antennas: number; beacons: boolean }) => {
+    let fill = '';
+    let masts = '';
+    for (let x = s0 + Math.round(rnd() * c.minW); x < s1; ) {
+      const w = Math.round((c.minW + rnd() * (c.maxW - c.minW)) * o.widthScale);
+      const mid = x + w / 2;
+      const h = Math.round(Math.min(H - 6, maxH * o.heightScale * (0.28 + 0.72 * bell(mid)) * (0.78 + 0.22 * rnd())));
+      const top = H - h;
+      fill += `M${x} ${H}V${top}H${x + w}V${H}Z`;
+      let roofTop = top;
+      const shape = rnd();
+      if (shape < o.spires && w > c.minW) {
+        const apex = Math.round(Math.min(top - 2, h * (0.12 + rnd() * 0.1)));
+        fill += `M${x} ${top}L${r1(x + w / 2)} ${top - apex}L${x + w} ${top}Z`;
+        roofTop = top - apex;
+      } else if (shape < o.spires + o.steps && w > c.minW * 1.2) {
+        const sw = Math.round(w * (0.45 + rnd() * 0.25));
+        const sx = x + Math.round((w - sw) * (0.2 + rnd() * 0.6));
+        const ext = Math.round(Math.min(top - 2, h * (0.1 + rnd() * 0.12)));
+        fill += `M${sx} ${top}V${top - ext}H${sx + sw}V${top}Z`;
+        roofTop = top - ext;
+      }
+      if (h > maxH * o.heightScale * 0.6 && rnd() < o.antennas) {
+        const ax = r1(x + w * (0.3 + rnd() * 0.4));
+        const len = Math.round(Math.min(roofTop - 1, h * (0.12 + rnd() * 0.12)));
+        if (len > 2) {
+          masts += `M${ax} ${roofTop}V${roofTop - len}`;
+          if (o.beacons && rnd() < 0.6) beacons.push({ x: ax, y: roofTop - len });
+        }
+      }
+      x += w;
+    }
+    return { fill, masts };
+  };
+
+  const back = layer({ widthScale: 1.25, heightScale: 1, steps: 0.3, spires: 0.08, antennas: 0.45, beacons: true });
+  const mid = layer({ widthScale: 1, heightScale: 0.74, steps: 0.28, spires: 0.12, antennas: 0.25, beacons: false });
+  const front = layer({ widthScale: 0.85, heightScale: 0.46, steps: 0.2, spires: 0.16, antennas: 0.1, beacons: false });
+  return { minX: frame.minX, width: frame.width, height: H, layers: [back, mid, front], beacons };
+}

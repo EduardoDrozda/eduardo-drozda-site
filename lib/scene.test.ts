@@ -1,4 +1,4 @@
-import { grid, mountainPaths, stars, sun } from './scene';
+import { centerCityPaths, grid, mountainPaths, stars, sun } from './scene';
 
 describe('cena retrowave', () => {
   it.each(['hero', 'hero-m', 'footer', 'footer-m'] as const)('grid %s: cada linha termina onde começa a seguinte (loop sem salto)', (v) => {
@@ -38,5 +38,22 @@ describe('cena retrowave', () => {
     expect(m.fill).toHaveLength(2);
     expect(m.bright.length).toBeGreaterThan(0);
     expect(m.dim.length).toBeGreaterThan(m.bright.length);
+  });
+
+  it.each(['hero', 'hero-m'] as const)('cidade central %s: determinística, alinhada às montanhas e na frente do sol', (v) => {
+    const c = centerCityPaths(v);
+    expect(c).toEqual(centerCityPaths(v));
+    expect({ minX: c.minX, width: c.width }).toEqual({ minX: mountainPaths(v).minX, width: mountainPaths(v).width });
+    // mais baixa que a parte visível do sol (o topo do sol continua aparecendo)
+    expect(c.height).toBeLessThan(sun(v).visible);
+    for (const layer of c.layers) {
+      expect(layer.fill.length).toBeGreaterThan(50);
+      const nums = layer.fill.match(/-?\d+(\.\d+)?/g)!.map(Number);
+      expect(Math.min(...nums)).toBeGreaterThanOrEqual(0);
+    }
+    // centrada no sol: o x médio dos prédios fica no meio do frame
+    const xs = [...c.layers[0].fill.matchAll(/M(\d+) /g)].map((m) => Number(m[1]));
+    const center = (Math.min(...xs) + Math.max(...xs)) / 2;
+    expect(Math.abs(center - (v === 'hero' ? 720 : 195))).toBeLessThan(v === 'hero' ? 40 : 15);
   });
 });

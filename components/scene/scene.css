@@ -280,6 +280,22 @@
   filter: drop-shadow(0 0 3px var(--color-neon-magenta));
 }
 
+/* Luz das antenas da cidade: pisca devagar. */
+.rw-beacon {
+  fill: var(--color-neon-magenta);
+  filter: drop-shadow(0 0 3px var(--color-neon-magenta));
+  animation: rw-beacon var(--duration-pulse) steps(2, jump-none) infinite alternate;
+}
+
+@keyframes rw-beacon {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
 .rw-hero-m .rw-wire-bright {
   stroke-width: 1.4;
 }

@@ -39,6 +39,9 @@ Camadas como irmãs absolutas dentro de `RetrowaveScene` (Server Component, `ari
 - **Estrelas**: um SVG com círculos gerados de forma determinística no build, em 3 grupos com atrasos diferentes animando apenas `opacity`.
 - **Sol**: SVG com gradiente e `mask` de listras; o grupo de listras anima `transform: translateY` em loop.
 - **Montanhas**: paths exportados do Figma como SVG inline; parallax por `animation-timeline: scroll()` como melhoria progressiva (navegadores sem suporte ficam estáticos).
+- **Cidade central** (decisão posterior ao Figma, a partir de uma referência de composição do Eduardo): skyline em três camadas de silhuetas (rosada, roxa e escura) recortado contra o sol, entre as encostas das montanhas, que ficam na frente das pontas e substituem o vale. Gerado de forma determinística (`centerCityPaths`), sem janelas, com antenas e luzes piscando; mais alto no centro (até ~75% da parte visível do sol).
+- **Telas largas**: montanhas e cidade usam um viewBox estendido para os lados (até 3840 px no desktop, 990 px no mobile) com o trecho central idêntico ao do Figma, então o `slice` só corta as laterais.
+- **Estrelas cadentes**: três cometas retrowave no desktop e dois no mobile (rastro roxo → magenta → ciano, cabeça com halo), ~1 s visíveis por ciclo de 9/13/17 s (`meteor-cycle`); só transform/opacity.
 - **Grid**: plano CSS 3D (`perspective` + `rotateX`) com linhas em `repeating-linear-gradient`; um elemento interno mais alto que o plano anima `translateY` exatamente um passo de célula por ciclo, garantindo loop sem salto.
 - **Glitch e scanlines**: `opacity`/`translateX` com `steps()`; scanlines por `translateY` de um overlay maior que a área.
 - **Pausa e reduced motion**: `SceneVisibility` aplica `data-paused` quando a cena sai da viewport (`animation-play-state: paused`); `@media (prefers-reduced-motion: reduce)` remove todas as animações.
