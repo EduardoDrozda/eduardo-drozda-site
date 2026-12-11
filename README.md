@@ -135,6 +135,7 @@ Budgets (`lighthouserc.json`, mediana de 3 execuções, emulação mobile): Perf
 
 Feitas uma vez, por quem administra as contas (não há como automatizar pelo repositório):
 
+0. **Framework na Vercel**: o projeto foi criado como Angular; o `vercel.json` força o preset Next.js (`framework`, comandos de build e `.next`), então nada precisa mudar no painel. Se quiser deixar o painel coerente: *Settings → Build & Deployment → Framework Preset → Next.js*.
 1. **Domínio na Vercel**: *Project → Settings → Domains* → em `eduardodrozda.com`, *Redirect to* `www.eduardodrozda.com` com status **308 (Permanent)** (hoje é 307).
 2. **Google Search Console**: adicionar a propriedade `https://www.eduardodrozda.com` (ou de domínio, via DNS), verificar (DNS ou `GOOGLE_SITE_VERIFICATION` na Vercel + redeploy) e enviar `https://www.eduardodrozda.com/sitemap.xml`. Usar *Inspeção de URL* na home, `/en` e `/cv`.
 3. **Bing Webmaster Tools**: importar do Search Console ou verificar com `BING_SITE_VERIFICATION`; enviar o mesmo sitemap.
