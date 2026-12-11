@@ -18,6 +18,7 @@
     "lhci": "lhci autorun",
     "tokens:build": "node scripts/tokens.mjs build",
     "tokens:check": "node scripts/tokens.mjs check",
+    "profile:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/github-profile/register.mjs scripts/github-profile/build.ts",
     "format": "prettier --write ."
   },
   "prettier": {
