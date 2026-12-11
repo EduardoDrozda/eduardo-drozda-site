@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Gerar/atualizar as baselines visuais (Chromium e WebKit) no ambiente do CI'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    name: lint · typecheck · tokens · unit · build · e2e · lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint (ESLint + cores literais no CSS)
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tokens em sincronia com o CSS/TS gerados
+        run: npm run tokens:check
+
+      - name: Testes unitários
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Navegadores do Playwright e pdftotext
+        run: |
+          npx playwright install --with-deps chromium webkit
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: E2E (rotas, páginas, SEO/GEO, acessibilidade, analytics, visual)
+        if: ${{ !inputs.update_snapshots }}
+        run: npx playwright test
+
+      - name: E2E do formulário de contato (build com transporte json)
+        if: ${{ !inputs.update_snapshots }}
+        run: npm run test:e2e:contact
+
+      - name: Atualizar baselines visuais
+        if: ${{ inputs.update_snapshots }}
+        run: npx playwright test e2e/visual.spec.ts --update-snapshots=all
+
+      - name: Publicar baselines geradas
+        if: ${{ inputs.update_snapshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: e2e/visual.spec.ts-snapshots/
+
+      - name: Relatório do Playwright
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+      - name: Lighthouse CI (budgets de performance, a11y, SEO e payload)
+        if: ${{ !inputs.update_snapshots }}
+        run: npm run lhci
+
+      - name: Relatórios do Lighthouse
+        if: ${{ always() && !inputs.update_snapshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14

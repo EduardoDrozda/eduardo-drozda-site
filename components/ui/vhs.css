@@ -1,0 +1,134 @@
+/*
+ * Glitch VHS (título do hero, logo e HUD da foto; mesma linguagem do GIF):
+ * jitter horizontal e duas fatias deslocadas em ciano/magenta, em rajadas curtas sincronizadas
+ * com os rasgos da cena (ciclo de 6 s). Só transform/opacity; as fatias são pseudo-elementos com
+ * texto alternativo vazio, então o nome acessível e o texto indexado continuam "Eduardo Drozda".
+ */
+/* `--vhs-delay` desloca o ciclo (ex.: itens da linha do tempo não piscam todos juntos). */
+.vhs-text {
+  position: relative;
+  animation: vhs-jitter var(--duration-glitch-cycle) steps(1, end) infinite;
+  animation-delay: var(--vhs-delay, 0ms);
+}
+.vhs-text::before,
+.vhs-text::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  background: none;
+  filter: none;
+  opacity: 0;
+  pointer-events: none;
+  animation: vhs-slice var(--duration-glitch-cycle) steps(1, end) infinite;
+  animation-delay: var(--vhs-delay, 0ms);
+}
+.vhs-text::before {
+  color: var(--color-neon-cyan);
+  -webkit-text-fill-color: var(--color-neon-cyan);
+  clip-path: inset(12% 0 52% 0);
+  --vhs-shift: -9px;
+}
+.vhs-text::after {
+  color: var(--color-neon-magenta);
+  -webkit-text-fill-color: var(--color-neon-magenta);
+  clip-path: inset(60% 0 6% 0);
+  --vhs-shift: 8px;
+  animation-delay: calc(var(--vhs-delay, 0ms) - 60ms);
+}
+/* O sobrenome "atrasa" um quadro, como a fita arrastando. */
+.vhs-text-late {
+  --vhs-delay: -120ms;
+}
+
+@keyframes vhs-jitter {
+  0%,
+  22.6%,
+  57.4%,
+  61%,
+  79.4%,
+  82.6%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  21.8% {
+    transform: translateX(2px);
+  }
+  22.2% {
+    transform: translateX(-1px);
+  }
+  57.6% {
+    transform: translateX(-4px) skewX(-8deg);
+  }
+  58.4% {
+    transform: translateX(3px);
+    opacity: 0.82;
+  }
+  59.2% {
+    transform: translateX(-2px) skewX(5deg);
+  }
+  60.2% {
+    transform: translateX(1px);
+    opacity: 0.92;
+  }
+  79.6% {
+    transform: translateX(3px) skewX(6deg);
+    opacity: 0.88;
+  }
+  80.6% {
+    transform: translateX(-3px);
+  }
+  81.6% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes vhs-slice {
+  0%,
+  22.6%,
+  57.4%,
+  61%,
+  79.4%,
+  82.6%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  21.8% {
+    opacity: 0.55;
+    transform: translateX(calc(var(--vhs-shift) * 0.4));
+  }
+  57.6% {
+    opacity: 0.9;
+    transform: translateX(var(--vhs-shift));
+  }
+  58.4% {
+    opacity: 0.6;
+    transform: translateX(calc(var(--vhs-shift) * -0.6));
+  }
+  59.2% {
+    opacity: 0.85;
+    transform: translateX(calc(var(--vhs-shift) * 1.4));
+  }
+  60.2% {
+    opacity: 0.4;
+    transform: translateX(calc(var(--vhs-shift) * 0.5));
+  }
+  79.6% {
+    opacity: 0.85;
+    transform: translateX(calc(var(--vhs-shift) * -1));
+  }
+  80.6% {
+    opacity: 0.6;
+    transform: translateX(calc(var(--vhs-shift) * 0.8));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhs-text,
+  .vhs-text::before,
+  .vhs-text::after {
+    animation: none;
+  }
+}

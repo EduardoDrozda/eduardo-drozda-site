@@ -1,0 +1,52 @@
+/* Impressão do currículo: tema claro, A4, uma coluna, sem cena, navegação ou botões. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: var(--color-print-paper) !important;
+    color: var(--color-print-ink) !important;
+  }
+
+  header.fixed,
+  footer,
+  .no-print,
+  .rw-scene,
+  a[href^='#conteudo'] {
+    display: none !important;
+  }
+
+  .cv-page {
+    padding: 0 !important;
+  }
+
+  .cv-page * {
+    color: var(--color-print-ink) !important;
+    background: transparent !important;
+    border-color: var(--color-print-ink-muted) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .cv-page h1,
+  .cv-page h2,
+  .cv-page .cv-accent {
+    color: var(--color-print-accent) !important;
+  }
+
+  .cv-page .cv-muted {
+    color: var(--color-print-ink-muted) !important;
+  }
+
+  .cv-page section,
+  .cv-page article {
+    break-inside: avoid;
+  }
+
+  .cv-page a {
+    text-decoration: none;
+  }
+}
