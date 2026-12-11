@@ -1,0 +1,238 @@
+/* Gerado por scripts/tokens.mjs a partir de tokens/retrowave.tokens.json. Não editar à mão. */
+
+@theme static {
+  --color-*: initial;
+  --color-bg-void: #07030F;
+  --color-bg-deep: #0E0620;
+  --color-surface-card: #120A24;
+  --color-surface-raised: #1A0F33;
+  --color-border-subtle: #2A1C4A;
+  --color-neon-magenta: #FF1CA1;
+  --color-neon-cyan: #0DE0FF;
+  --color-neon-purple: #8C1EFF;
+  --color-neon-purple-soft: #B98CFF;
+  --color-sun-yellow: #FFD319;
+  --color-sun-orange: #FF901F;
+  --color-sun-pink: #FF2975;
+  --color-text-primary: #F5F5FF;
+  --color-text-secondary: #B0A8C9;
+  --color-text-muted: #8A80A6;
+  --color-scene-sky-top: #030108;
+  --color-scene-sky-mid: #0B0420;
+  --color-scene-sky-low: #22083F;
+  --color-scene-sky-horizon: #4A0D5C;
+  --color-scene-haze: #3A0B52;
+  --color-scene-haze-soft: #2A0845;
+  --color-scene-floor-top: #26073F;
+  --color-scene-floor-mid: #0E0322;
+  --color-scene-floor-bottom: #030108;
+  --color-scene-mountain-top: #1C0838;
+  --color-scene-mountain-bottom: #08020F;
+  --color-scene-mountain-fill: #14052B;
+  --color-scene-valley: #0A0318;
+  --color-scene-sun-light: #FFE45C;
+  --color-scene-sun-violet: #F222FF;
+  --color-scene-horizon-light: #FFC2EA;
+  --color-scene-chrome-light: #A8F0FF;
+  --color-scene-chrome-pink: #FF6AC9;
+  --color-scene-white: #FFFFFF;
+  --color-scene-black: #000000;
+  --color-print-paper: #FFFFFF;
+  --color-print-ink: #14101F;
+  --color-print-ink-muted: #4A4560;
+  --color-print-accent: #B3006E;
+  --font-display: var(--font-orbitron), Orbitron, sans-serif;
+  --font-title: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  --font-body: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), 'Source Code Pro', ui-monospace, monospace;
+  --spacing: 4px;
+  --spacing-gutter: 80px;
+  --spacing-gutter-m: 20px;
+  --spacing-section: 140px;
+  --spacing-section-m: 72px;
+  --container-site: 1280px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 20px;
+  --radius-pill: 9999px;
+  --shadow-glow-magenta-sm: 0px 0px 8px 0px #FF1CA1E6;
+  --shadow-glow-magenta-md: 0px 6px 22px 0px #FF1CA173;
+  --shadow-glow-magenta-lg: 0px 10px 40px 0px #FF1CA147;
+  --shadow-glow-cyan-sm: 0px 0px 8px 0px #0DE0FFFF;
+  --shadow-glow-cyan-md: 0px 0px 16px 0px #0DE0FF38;
+  --shadow-glow-cyan-lg: 0px 0px 30px 0px #0DE0FF24;
+  --shadow-glow-purple-lg: 0px 0px 50px 0px #8C1EFF33;
+  --shadow-glow-yellow-md: 0px 0px 18px 0px #FFD31959;
+  --shadow-glow-sun: 0px 0px 90px 0px #FF297599, 0px 0px 28px 0px #FF901F59;
+  --shadow-glow-horizon: 0px 0px 16px 1px #FF1CA1F2;
+  --shadow-focus-ring: 0px 0px 0px 2px #0DE0FFFF;
+  --text-shadow-chrome: -3px 0 0 #0DE0FF8C, 3px 0 0 #FF1CA18C, 0 0 32px #FF1CA173;
+  --text-shadow-chrome-m: -2px 0 0 #0DE0FF8C, 2px 0 0 #FF1CA18C, 0 0 24px #FF1CA173;
+  --text-shadow-neon-cyan: 0 0 18px #0DE0FF59;
+  --text-shadow-neon-magenta: 0 0 18px #FF1CA159;
+  --text-shadow-neon-yellow: 0 0 18px #FFD31959;
+  --ease-linear: cubic-bezier(0, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+}
+
+:root {
+  --duration-ui-fast: 150ms;
+  --duration-ui-base: 250ms;
+  --duration-ui-slow: 500ms;
+  --duration-grid-cycle: 1200ms;
+  --duration-sun-stripes: 4000ms;
+  --duration-sun-glow: 3000ms;
+  --duration-star-twinkle-min: 2000ms;
+  --duration-star-twinkle-max: 5000ms;
+  --duration-glitch-flash: 80ms;
+  --duration-glitch-cycle: 6000ms;
+  --duration-meteor-cycle: 9000ms;
+  --duration-scanline-roll: 300ms;
+  --duration-ticker: 40000ms;
+  --duration-pulse: 1600ms;
+  --layout-mobile-frame: 390px;
+}
+
+@utility type-display-hero {
+  font-family: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 88px;
+  line-height: 1.1;
+  letter-spacing: 2px;
+}
+
+@utility type-display-hero-m {
+  font-family: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+@utility type-display-section {
+  font-family: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: 1px;
+}
+
+@utility type-display-section-m {
+  font-family: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+@utility type-display-card {
+  font-family: var(--font-vcr), 'VCR OSD Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+@utility type-display-metric {
+  font-family: var(--font-orbitron), Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: 0px;
+}
+
+@utility type-display-metric-m {
+  font-family: var(--font-orbitron), Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0px;
+}
+
+@utility type-heading-l {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: 0px;
+}
+
+@utility type-heading-m {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: 0px;
+}
+
+@utility type-body-l {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+@utility type-body-m {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0px;
+}
+
+@utility type-body-s {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0px;
+}
+
+@utility type-label-nav {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+}
+
+@utility type-button-label {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+@utility type-mono-label {
+  font-family: var(--font-source-code-pro), 'Source Code Pro', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@utility type-mono-body {
+  font-family: var(--font-source-code-pro), 'Source Code Pro', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0px;
+}
+
+@utility type-mono-small {
+  font-family: var(--font-source-code-pro), 'Source Code Pro', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}

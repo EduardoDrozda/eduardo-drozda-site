@@ -1,0 +1,118 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { ImageResponse } from 'next/og';
+import { grid, sun } from '@/lib/scene';
+import { tokens } from '@/tokens/tokens.generated';
+
+export const OG_SIZE = { width: 1200, height: 630 };
+const c = tokens.color;
+
+async function font(file: string) {
+  return readFile(path.join(process.cwd(), 'assets/fonts', file));
+}
+
+const svg = (markup: string) => `data:image/svg+xml;base64,${Buffer.from(markup).toString('base64')}`;
+
+function sunSvg() {
+  const s = sun('footer');
+  const stops = s.stops
+    .map(([offset, token]) => `<stop offset="${offset}" stop-color="${c[token as keyof typeof c]}"/>`)
+    .join('');
+  const stripes = s.stripes.map((st) => `<rect x="-10" y="${st.y}" width="${s.size + 20}" height="${st.h}" fill="black"/>`).join('');
+  return svg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${s.size}" height="${s.size}" viewBox="0 0 ${s.size} ${s.size}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient><mask id="m"><rect width="${s.size}" height="${s.size}" fill="white"/>${stripes}</mask></defs><circle cx="${s.size / 2}" cy="${s.size / 2}" r="${s.size / 2}" fill="url(#g)" mask="url(#m)"/></svg>`,
+  );
+}
+
+function gridSvg(width: number, height: number) {
+  const g = grid('hero');
+  const sx = width / g.width;
+  const sy = height / g.height;
+  const lines = g.horizontal.map((l) => `M0 ${l.y}H${g.width}`).join('');
+  return svg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${g.width} ${g.height}" preserveAspectRatio="none"><g transform="scale(1 1)"><path d="${g.vertical}${lines}" fill="none" stroke="${c['neon-cyan']}" stroke-width="${1.4 / Math.min(sx, sy)}" opacity="0.85"/></g></svg>`,
+  );
+}
+
+export interface OgContent {
+  kicker: string;
+  title: string;
+  subtitle: string;
+}
+
+/** Imagem de compartilhamento no tema Retrowave v2 (nome em cromado, sol listrado, grid). */
+export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
+  const [vcr, groteskMedium, groteskBold] = await Promise.all([
+    font('VCR_OSD_Mono.ttf'),
+    font('SpaceGrotesk-Medium.ttf'),
+    font('SpaceGrotesk-Bold.ttf'),
+  ]);
+  const floor = 190;
+  const horizon = OG_SIZE.height - floor;
+  const sunSize = sun('footer').size;
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          position: 'relative',
+          backgroundImage: `linear-gradient(to bottom, ${c['scene-sky-top']} 0%, ${c['scene-sky-mid']} 45%, ${c['scene-sky-low']} 80%, ${c['scene-sky-horizon']} 100%)`,
+          fontFamily: 'Space Grotesk',
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={sunSvg()} width={sunSize} height={sunSize} alt="" style={{ position: 'absolute', left: 900, top: horizon - sunSize / 2 }} />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: floor,
+            display: 'flex',
+            backgroundImage: `linear-gradient(to bottom, ${c['scene-floor-top']}, ${c['scene-floor-bottom']})`,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={gridSvg(OG_SIZE.width, floor)} width={OG_SIZE.width} height={floor} alt="" />
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: horizon - 1, height: 3, display: 'flex', backgroundColor: c['neon-magenta'] }} />
+
+        <div style={{ display: 'flex', flexDirection: 'column', padding: '64px 72px', gap: 18, maxWidth: 1000 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ width: 36, height: 3, backgroundColor: c['neon-magenta'], display: 'flex' }} />
+            <div style={{ fontSize: 22, fontWeight: 500, letterSpacing: 4, color: c['neon-cyan'], textTransform: 'uppercase' }}>{kicker}</div>
+          </div>
+          <div
+            style={{
+              fontFamily: 'VCR OSD Mono',
+              fontSize: 76,
+              fontWeight: 400,
+              letterSpacing: 2,
+              lineHeight: 1.05,
+              textTransform: 'uppercase',
+              backgroundImage: `linear-gradient(to bottom, ${c['scene-white']} 25%, ${c['scene-chrome-light']} 55%, ${c['scene-chrome-pink']} 55%, ${c['neon-magenta']} 85%)`,
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
+            Eduardo Drozda
+          </div>
+          <div style={{ fontSize: 44, fontWeight: 700, color: c['text-primary'], lineHeight: 1.15 }}>{title}</div>
+          <div style={{ fontSize: 26, fontWeight: 500, color: c['text-secondary'], lineHeight: 1.35, maxWidth: 780 }}>{subtitle}</div>
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: 'VCR OSD Mono', data: vcr, weight: 400, style: 'normal' },
+        { name: 'Space Grotesk', data: groteskMedium, weight: 500, style: 'normal' },
+        { name: 'Space Grotesk', data: groteskBold, weight: 700, style: 'normal' },
+      ],
+    },
+  );
+}

@@ -1,0 +1,738 @@
+{
+  "$description": "Design tokens do tema Retrowave v2. Fonte única (DTCG). Cores e tipografia espelham o Figma (ver figma.snapshot.json); demais categorias completam o que o Figma ainda não tem como variável.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "void": {
+        "$value": "#07030F"
+      },
+      "deep": {
+        "$value": "#0E0620"
+      }
+    },
+    "surface": {
+      "card": {
+        "$value": "#120A24"
+      },
+      "raised": {
+        "$value": "#1A0F33"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#2A1C4A"
+      }
+    },
+    "neon": {
+      "magenta": {
+        "$value": "#FF1CA1"
+      },
+      "cyan": {
+        "$value": "#0DE0FF"
+      },
+      "purple": {
+        "$value": "#8C1EFF"
+      },
+      "purple-soft": {
+        "$value": "#B98CFF",
+        "$description": "Roxo para texto sobre fundos escuros (neon/purple tem só 3,4:1 de contraste)."
+      }
+    },
+    "sun": {
+      "yellow": {
+        "$value": "#FFD319"
+      },
+      "orange": {
+        "$value": "#FF901F"
+      },
+      "pink": {
+        "$value": "#FF2975"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#F5F5FF"
+      },
+      "secondary": {
+        "$value": "#B0A8C9"
+      },
+      "muted": {
+        "$value": "#8A80A6"
+      }
+    },
+    "scene": {
+      "$description": "Cores auxiliares da cena retrowave e dos gradientes (não fazem parte da coleção do Figma).",
+      "sky-top": {
+        "$value": "#030108"
+      },
+      "sky-mid": {
+        "$value": "#0B0420"
+      },
+      "sky-low": {
+        "$value": "#22083F"
+      },
+      "sky-horizon": {
+        "$value": "#4A0D5C"
+      },
+      "haze": {
+        "$value": "#3A0B52"
+      },
+      "haze-soft": {
+        "$value": "#2A0845"
+      },
+      "floor-top": {
+        "$value": "#26073F"
+      },
+      "floor-mid": {
+        "$value": "#0E0322"
+      },
+      "floor-bottom": {
+        "$value": "#030108"
+      },
+      "mountain-top": {
+        "$value": "#1C0838"
+      },
+      "mountain-bottom": {
+        "$value": "#08020F"
+      },
+      "mountain-fill": {
+        "$value": "#14052B"
+      },
+      "valley": {
+        "$value": "#0A0318"
+      },
+      "sun-light": {
+        "$value": "#FFE45C"
+      },
+      "sun-violet": {
+        "$value": "#F222FF"
+      },
+      "horizon-light": {
+        "$value": "#FFC2EA"
+      },
+      "chrome-light": {
+        "$value": "#A8F0FF"
+      },
+      "chrome-pink": {
+        "$value": "#FF6AC9"
+      },
+      "white": {
+        "$value": "#FFFFFF"
+      },
+      "black": {
+        "$value": "#000000"
+      }
+    },
+    "print": {
+      "$description": "Cores da folha de impressão do currículo (tema claro).",
+      "paper": {
+        "$value": "#FFFFFF"
+      },
+      "ink": {
+        "$value": "#14101F"
+      },
+      "ink-muted": {
+        "$value": "#4A4560"
+      },
+      "accent": {
+        "$value": "#B3006E"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "var(--font-orbitron)",
+          "Orbitron",
+          "sans-serif"
+        ],
+        "$description": "Orbitron (Figma): números de destaque, como as métricas."
+      },
+      "title": {
+        "$value": [
+          "var(--font-vcr)",
+          "VCR OSD Mono",
+          "ui-monospace",
+          "monospace"
+        ],
+        "$description": "VCR OSD Mono (Riciery Leal, dafont, 100% free), servida pelo site: títulos e logo. Peso único (regular); substitui a Orbitron do Figma nos títulos por decisão do Eduardo."
+      },
+      "body": {
+        "$value": [
+          "var(--font-space-grotesk)",
+          "Space Grotesk",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "var(--font-source-code-pro)",
+          "Source Code Pro",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      },
+      "black": {
+        "$value": 900
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "hero": {
+        "$value": {
+          "fontFamily": "{font.family.title}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "88px",
+          "lineHeight": 1.1,
+          "letterSpacing": "2px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Hero",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "hero-m": {
+        "$value": {
+          "fontFamily": "{font.family.title}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "56px",
+          "lineHeight": 1.05,
+          "letterSpacing": "1px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Hero-M",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "section": {
+        "$value": {
+          "fontFamily": "{font.family.title}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "44px",
+          "lineHeight": 1.15,
+          "letterSpacing": "1px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Section",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "section-m": {
+        "$value": {
+          "fontFamily": "{font.family.title}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "28px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0.5px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Section-M",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "card": {
+        "$value": {
+          "fontFamily": "{font.family.title}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "24px",
+          "lineHeight": 1.3,
+          "letterSpacing": "0.5px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Card",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "metric": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "40px",
+          "lineHeight": 1.1,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Metric",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "metric-m": {
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "28px",
+          "lineHeight": 1.1,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Display/Metric-M",
+            "textCase": "ORIGINAL"
+          }
+        }
+      }
+    },
+    "heading": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "28px",
+          "lineHeight": 1.25,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Heading/L",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "20px",
+          "lineHeight": 1.3,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Heading/M",
+            "textCase": "ORIGINAL"
+          }
+        }
+      }
+    },
+    "body": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "20px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Body/L",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "16px",
+          "lineHeight": 1.6,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Body/M",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "14px",
+          "lineHeight": 1.6,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Body/S",
+            "textCase": "ORIGINAL"
+          }
+        }
+      }
+    },
+    "label": {
+      "nav": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "14px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0.4px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Label/Nav",
+            "textCase": "ORIGINAL"
+          }
+        }
+      }
+    },
+    "button": {
+      "label": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "14px",
+          "lineHeight": 1.2,
+          "letterSpacing": "1.4px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Button/Label",
+            "textCase": "UPPER"
+          }
+        }
+      }
+    },
+    "mono": {
+      "label": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "12px",
+          "lineHeight": 1.4,
+          "letterSpacing": "2px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Mono/Label",
+            "textCase": "UPPER"
+          }
+        }
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "14px",
+          "lineHeight": 1.7,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Mono/Body",
+            "textCase": "ORIGINAL"
+          }
+        }
+      },
+      "small": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "12px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0px"
+        },
+        "$extensions": {
+          "figma": {
+            "style": "Mono/Small",
+            "textCase": "ORIGINAL"
+          }
+        }
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "base": {
+      "$value": "4px",
+      "$description": "Unidade da escala (Tailwind --spacing). p-4 = 16px."
+    },
+    "gutter": {
+      "$value": "80px"
+    },
+    "gutter-m": {
+      "$value": "20px"
+    },
+    "section": {
+      "$value": "140px"
+    },
+    "section-m": {
+      "$value": "72px"
+    },
+    "container": {
+      "$value": "1280px"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "10px"
+    },
+    "lg": {
+      "$value": "14px"
+    },
+    "xl": {
+      "$value": "18px"
+    },
+    "2xl": {
+      "$value": "20px"
+    },
+    "pill": {
+      "$value": "9999px"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "glow-magenta-sm": {
+      "$value": {
+        "color": "#FF1CA1E6",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    },
+    "glow-magenta-md": {
+      "$value": {
+        "color": "#FF1CA173",
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "22px",
+        "spread": "0px"
+      }
+    },
+    "glow-magenta-lg": {
+      "$value": {
+        "color": "#FF1CA147",
+        "offsetX": "0px",
+        "offsetY": "10px",
+        "blur": "40px",
+        "spread": "0px"
+      }
+    },
+    "glow-cyan-sm": {
+      "$value": {
+        "color": "#0DE0FFFF",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    },
+    "glow-cyan-md": {
+      "$value": {
+        "color": "#0DE0FF38",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "16px",
+        "spread": "0px"
+      }
+    },
+    "glow-cyan-lg": {
+      "$value": {
+        "color": "#0DE0FF24",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "30px",
+        "spread": "0px"
+      }
+    },
+    "glow-purple-lg": {
+      "$value": {
+        "color": "#8C1EFF33",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "50px",
+        "spread": "0px"
+      }
+    },
+    "glow-yellow-md": {
+      "$value": {
+        "color": "#FFD31959",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "18px",
+        "spread": "0px"
+      }
+    },
+    "glow-sun": {
+      "$value": [
+        {
+          "color": "#FF297599",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "90px",
+          "spread": "0px"
+        },
+        {
+          "color": "#FF901F59",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "28px",
+          "spread": "0px"
+        }
+      ]
+    },
+    "glow-horizon": {
+      "$value": {
+        "color": "#FF1CA1F2",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "16px",
+        "spread": "1px"
+      }
+    },
+    "focus-ring": {
+      "$value": {
+        "color": "#0DE0FFFF",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "2px"
+      }
+    }
+  },
+  "text-shadow": {
+    "$description": "Sombras de texto (sem spread). Usadas no nome em cromado e nas métricas.",
+    "chrome": {
+      "$type": "string",
+      "$value": "-3px 0 0 #0DE0FF8C, 3px 0 0 #FF1CA18C, 0 0 32px #FF1CA173"
+    },
+    "chrome-m": {
+      "$type": "string",
+      "$value": "-2px 0 0 #0DE0FF8C, 2px 0 0 #FF1CA18C, 0 0 24px #FF1CA173"
+    },
+    "neon-cyan": {
+      "$type": "string",
+      "$value": "0 0 18px #0DE0FF59"
+    },
+    "neon-magenta": {
+      "$type": "string",
+      "$value": "0 0 18px #FF1CA159"
+    },
+    "neon-yellow": {
+      "$type": "string",
+      "$value": "0 0 18px #FFD31959"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "ui-fast": {
+        "$value": "150ms"
+      },
+      "ui-base": {
+        "$value": "250ms"
+      },
+      "ui-slow": {
+        "$value": "500ms",
+        "$description": "Hover de cards e botões (borda e brilho magenta entram devagar)."
+      },
+      "grid-cycle": {
+        "$value": "1200ms",
+        "$description": "Linhas horizontais do grid avançam um passo de célula."
+      },
+      "sun-stripes": {
+        "$value": "4000ms"
+      },
+      "sun-glow": {
+        "$value": "3000ms"
+      },
+      "star-twinkle-min": {
+        "$value": "2000ms"
+      },
+      "star-twinkle-max": {
+        "$value": "5000ms"
+      },
+      "glitch-flash": {
+        "$value": "80ms"
+      },
+      "glitch-cycle": {
+        "$value": "6000ms"
+      },
+      "meteor-cycle": {
+        "$value": "9000ms",
+        "$description": "Ciclo base das estrelas cadentes do hero; cada uma usa um múltiplo diferente para não ficar previsível."
+      },
+      "scanline-roll": {
+        "$value": "300ms"
+      },
+      "ticker": {
+        "$value": "40000ms"
+      },
+      "pulse": {
+        "$value": "1600ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "linear": {
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "in-out": {
+        "$value": [
+          0.4,
+          0,
+          0.2,
+          1
+        ]
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "mobile-frame": {
+      "$value": "390px",
+      "$description": "Largura do frame mobile do Figma (referência de design, não vira media query)."
+    },
+    "md": {
+      "$value": "768px"
+    },
+    "lg": {
+      "$value": "1024px"
+    },
+    "xl": {
+      "$value": "1440px"
+    }
+  }
+}

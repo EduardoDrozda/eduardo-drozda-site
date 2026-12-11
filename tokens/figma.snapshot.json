@@ -1,0 +1,175 @@
+{
+  "collection": "Retrowave v2",
+  "colors": {
+    "bg/void": "#07030F",
+    "bg/deep": "#0E0620",
+    "surface/card": "#120A24",
+    "surface/raised": "#1A0F33",
+    "border/subtle": "#2A1C4A",
+    "neon/magenta": "#FF1CA1",
+    "neon/cyan": "#0DE0FF",
+    "neon/purple": "#8C1EFF",
+    "sun/yellow": "#FFD319",
+    "sun/orange": "#FF901F",
+    "sun/pink": "#FF2975",
+    "text/primary": "#F5F5FF",
+    "text/secondary": "#B0A8C9",
+    "text/muted": "#8A80A6"
+  },
+  "textStyles": [
+    {
+      "name": "Display/Hero",
+      "family": "Orbitron",
+      "style": "Black",
+      "size": 88,
+      "lineHeight": 110,
+      "letterSpacing": 2,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Section",
+      "family": "Orbitron",
+      "style": "Bold",
+      "size": 44,
+      "lineHeight": 115,
+      "letterSpacing": 1,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Card",
+      "family": "Orbitron",
+      "style": "Bold",
+      "size": 24,
+      "lineHeight": 130,
+      "letterSpacing": 0.5,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Metric",
+      "family": "Orbitron",
+      "style": "Black",
+      "size": 40,
+      "lineHeight": 110,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Heading/L",
+      "family": "Space Grotesk",
+      "style": "Bold",
+      "size": 28,
+      "lineHeight": 125,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Heading/M",
+      "family": "Space Grotesk",
+      "style": "Bold",
+      "size": 20,
+      "lineHeight": 130,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/L",
+      "family": "Space Grotesk",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 150,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/M",
+      "family": "Space Grotesk",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 160,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/S",
+      "family": "Space Grotesk",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 160,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Label/Nav",
+      "family": "Space Grotesk",
+      "style": "Medium",
+      "size": 14,
+      "lineHeight": 120,
+      "letterSpacing": 0.4,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Button/Label",
+      "family": "Space Grotesk",
+      "style": "Bold",
+      "size": 14,
+      "lineHeight": 120,
+      "letterSpacing": 1.4,
+      "textCase": "UPPER"
+    },
+    {
+      "name": "Mono/Label",
+      "family": "Source Code Pro",
+      "style": "Medium",
+      "size": 12,
+      "lineHeight": 140,
+      "letterSpacing": 2,
+      "textCase": "UPPER"
+    },
+    {
+      "name": "Mono/Body",
+      "family": "Source Code Pro",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 170,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Mono/Small",
+      "family": "Source Code Pro",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 150,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Hero-M",
+      "family": "Orbitron",
+      "style": "Black",
+      "size": 56,
+      "lineHeight": 105,
+      "letterSpacing": 1,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Section-M",
+      "family": "Orbitron",
+      "style": "Bold",
+      "size": 28,
+      "lineHeight": 120,
+      "letterSpacing": 0.5,
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Display/Metric-M",
+      "family": "Orbitron",
+      "style": "Black",
+      "size": 28,
+      "lineHeight": 110,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL"
+    }
+  ],
+  "source": "Figma ftvK2ROPozJzuIBw7LPePw — coleção 'Retrowave v2' e estilos de texto locais (exportado em 2026-12-10)"
+}

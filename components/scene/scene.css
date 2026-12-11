@@ -1,0 +1,438 @@
+/* Cena retrowave — camadas posicionadas a partir da base (var(--floor) = altura do piso).
+   Animações: apenas transform/opacity; pausam fora da viewport e somem com reduced motion. */
+
+.rw-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rw-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Céu */
+.rw-sky {
+  position: absolute;
+  inset: 0 0 var(--floor) 0;
+  background: linear-gradient(
+    to bottom,
+    var(--color-scene-sky-top) 0%,
+    var(--color-scene-sky-mid) 45%,
+    var(--color-scene-sky-low) 78%,
+    var(--color-scene-sky-horizon) 100%
+  );
+}
+
+.rw-kind-footer .rw-sky {
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-void) 0%,
+    var(--color-scene-mountain-fill) 55%,
+    var(--color-scene-haze) 100%
+  );
+}
+
+/* Estrelas */
+.rw-stars {
+  position: absolute;
+  inset: 0 0 var(--floor) 0;
+  width: 100%;
+  height: auto;
+}
+
+/* Estrelas cadentes (cometas retrowave): rastro neon roxo → magenta → ciano, cabeça branca com
+   halo ciano/magenta. O brilho usa drop-shadow (segue o degradê); só transform/opacity animam. */
+.rw-meteors {
+  position: absolute;
+  inset: 0 0 var(--floor) 0;
+  overflow: hidden;
+}
+
+.rw-meteor {
+  position: absolute;
+  width: var(--meteor-len);
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in srgb, var(--color-neon-purple) 45%, transparent) 30%,
+    color-mix(in srgb, var(--color-neon-magenta) 90%, transparent) 68%,
+    var(--color-neon-cyan) 92%,
+    var(--color-scene-white) 100%
+  );
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-neon-magenta) 75%, transparent));
+  opacity: 0;
+  transform-origin: 100% 50%;
+  transform: rotate(var(--meteor-angle));
+  animation: rw-meteor var(--duration-meteor-cycle) linear infinite;
+}
+
+.rw-meteor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: var(--color-scene-white);
+  box-shadow:
+    0 0 6px 2px color-mix(in srgb, var(--color-neon-cyan) 90%, transparent),
+    0 0 16px 5px color-mix(in srgb, var(--color-neon-magenta) 60%, transparent);
+}
+
+/* ~1 s visível por ciclo: entra, cruza `--meteor-travel` ao longo do próprio eixo e some. */
+@keyframes rw-meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--meteor-angle)) translateX(0);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  11%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--meteor-angle)) translateX(var(--meteor-travel));
+  }
+}
+
+.rw-twinkle {
+  animation: rw-twinkle var(--duration-star-twinkle-min) ease-in-out infinite alternate;
+}
+.rw-twinkle-1 {
+  animation-duration: calc((var(--duration-star-twinkle-min) + var(--duration-star-twinkle-max)) / 2);
+  animation-delay: -700ms;
+}
+.rw-twinkle-2 {
+  animation-duration: var(--duration-star-twinkle-max);
+  animation-delay: -1900ms;
+}
+
+@keyframes rw-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Halo do sol */
+.rw-haze {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    color-mix(in srgb, var(--color-sun-pink) 42%, transparent) 0%,
+    color-mix(in srgb, var(--color-neon-purple) 16%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* Sol listrado */
+.rw-sun {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.rw-sun svg {
+  position: relative;
+  display: block;
+}
+
+.rw-sun-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-glow-sun);
+  animation: rw-glow var(--duration-sun-glow) ease-in-out infinite alternate;
+}
+
+@keyframes rw-glow {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Cada listra vira a anterior (sobe e afina) — loop sem salto. */
+.rw-stripe {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: rw-stripe var(--duration-sun-stripes) linear infinite;
+}
+
+@keyframes rw-stripe {
+  to {
+    transform: translateY(var(--dy)) scaleY(var(--sy));
+  }
+}
+
+/* Rasgos VHS */
+.rw-glitch {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.rw-glitch-a,
+.rw-glitch-b {
+  position: absolute;
+  display: block;
+  animation: rw-glitch var(--duration-glitch-cycle) linear infinite;
+}
+
+.rw-glitch-a {
+  left: -160px;
+  top: 0;
+  width: 760px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in srgb, var(--color-scene-white) 70%, transparent) 8%,
+    color-mix(in srgb, var(--color-scene-white) 35%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.rw-glitch-b {
+  left: -200px;
+  top: 52px;
+  width: 300px;
+  height: 3px;
+  background: color-mix(in srgb, var(--color-neon-cyan) 55%, transparent);
+  filter: blur(1.5px);
+  animation-delay: -2400ms;
+}
+
+.rw-hero-m .rw-glitch-a {
+  left: -125px;
+  width: 320px;
+  height: 1.5px;
+}
+
+.rw-hero-m .rw-glitch-b {
+  display: none;
+}
+
+/* Dois flashes de ~80ms por ciclo de 6s. */
+@keyframes rw-glitch {
+  0%,
+  58% {
+    opacity: 0;
+    transform: none;
+  }
+  58.1% {
+    opacity: 0.7;
+    transform: translateX(-12px);
+  }
+  59.4%,
+  80% {
+    opacity: 0;
+    transform: none;
+  }
+  80.1% {
+    opacity: 0.7;
+    transform: translateX(12px);
+  }
+  81.4%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Montanhas wireframe */
+.rw-mountains {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.rw-wire-dim {
+  fill: none;
+  stroke: var(--color-neon-purple);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.rw-wire-bright {
+  fill: none;
+  stroke: var(--color-neon-magenta);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 3px var(--color-neon-magenta));
+}
+
+/* Luz das antenas da cidade: pisca devagar. */
+.rw-beacon {
+  fill: var(--color-neon-magenta);
+  filter: drop-shadow(0 0 3px var(--color-neon-magenta));
+  animation: rw-beacon var(--duration-pulse) steps(2, jump-none) infinite alternate;
+}
+
+@keyframes rw-beacon {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+.rw-hero-m .rw-wire-bright {
+  stroke-width: 1.4;
+}
+
+@supports (animation-timeline: scroll()) {
+  .rw-parallax {
+    animation: rw-parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes rw-parallax {
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* Piso e grid em perspectiva */
+.rw-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--color-scene-floor-top) 0%,
+    var(--color-scene-floor-mid) 30%,
+    var(--color-scene-floor-bottom) 100%
+  );
+}
+
+.rw-grid-vertical {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 3px var(--color-neon-cyan));
+}
+
+.rw-grid-vertical path {
+  fill: none;
+  stroke: var(--color-neon-cyan);
+  stroke-width: 1.4;
+  opacity: 0.85;
+}
+
+.rw-grid-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 1.6px;
+  background: var(--color-neon-cyan);
+  opacity: 0.9;
+  box-shadow: 0 0 6px var(--color-neon-cyan);
+  will-change: transform;
+  animation: rw-grid var(--duration-grid-cycle) linear infinite;
+}
+
+/* Cada linha avança até a posição da seguinte: sensação de movimento sem salto no loop. */
+@keyframes rw-grid {
+  to {
+    transform: translateY(var(--dy));
+  }
+}
+
+.rw-horizon-fog {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 70px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-scene-haze) 0%,
+    color-mix(in srgb, var(--color-scene-haze-soft) 60%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+.rw-hero-m .rw-horizon-fog,
+.rw-footer-m .rw-horizon-fog {
+  height: 40px;
+}
+
+.rw-horizon {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-neon-magenta) 22%,
+    var(--color-scene-horizon-light) 50%,
+    var(--color-neon-magenta) 78%,
+    transparent 100%
+  );
+  box-shadow: var(--shadow-glow-horizon);
+}
+
+/* VHS: scanlines e vinheta */
+.rw-scanlines {
+  position: absolute;
+  inset: -4px 0 0 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-scene-black) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.22;
+  animation: rw-scan var(--duration-scanline-roll) steps(2) infinite;
+}
+
+@keyframes rw-scan {
+  to {
+    transform: translateY(4px);
+  }
+}
+
+.rw-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    transparent 0%,
+    color-mix(in srgb, var(--color-scene-black) 10%, transparent) 62%,
+    color-mix(in srgb, var(--color-scene-black) 70%, transparent) 100%
+  );
+}
+
+.rw-kind-footer .rw-vignette {
+  display: none;
+}
+
+/* Controle de movimento */
+.rw-scene[data-paused='true'] .rw-anim {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-anim {
+    animation: none !important;
+  }
+}

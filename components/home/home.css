@@ -1,0 +1,95 @@
+/* Nome em cromado: gradiente recortado no texto + aberração cromática via drop-shadow
+   (text-shadow pintaria por cima do gradiente). */
+.chrome-text {
+  background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      color-mix(in srgb, var(--color-bg-void) 22%, transparent) 3px 4px
+    ),
+    linear-gradient(
+    to bottom,
+    var(--color-scene-white) 20%,
+    var(--color-scene-chrome-light) 55.5%,
+    var(--color-scene-chrome-pink) 55.5%,
+    var(--color-neon-magenta) 82%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(-3px 0 0 color-mix(in srgb, var(--color-neon-cyan) 55%, transparent))
+    drop-shadow(3px 0 0 color-mix(in srgb, var(--color-neon-magenta) 55%, transparent))
+    drop-shadow(0 0 16px color-mix(in srgb, var(--color-neon-magenta) 45%, transparent));
+}
+
+@media (max-width: 767px) {
+  .chrome-text {
+    filter: drop-shadow(-2px 0 0 color-mix(in srgb, var(--color-neon-cyan) 55%, transparent))
+      drop-shadow(2px 0 0 color-mix(in srgb, var(--color-neon-magenta) 55%, transparent))
+      drop-shadow(0 0 12px color-mix(in srgb, var(--color-neon-magenta) 45%, transparent));
+  }
+}
+
+/* "Role para explorar": um brilho neon pulsa na borda da pílula (a seta usa .arrow-bounce). */
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-neon-cyan) 45%, transparent), var(--shadow-glow-cyan-md);
+  opacity: 0;
+  animation: scroll-cue-glow calc(var(--duration-pulse) * 1.5) var(--ease-standard) infinite;
+  pointer-events: none;
+}
+@keyframes scroll-cue-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ponto "ao vivo" do status */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-neon-cyan);
+  animation: live-pulse var(--duration-pulse) var(--ease-standard) infinite;
+}
+@keyframes live-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Ticker de tecnologias: duas cópias, desloca -50% em loop; pausa no hover. */
+.ticker-track {
+  animation: ticker var(--duration-ticker) linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after,
+  .ticker-track,
+  .scroll-cue::after {
+    animation: none;
+  }
+}

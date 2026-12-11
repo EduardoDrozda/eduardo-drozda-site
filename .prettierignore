@@ -1,0 +1,10 @@
+.next
+.next-contact
+.lighthouseci
+node_modules
+openspec
+styles/tokens.generated.css
+tokens/tokens.generated.ts
+public
+playwright-report
+test-results
