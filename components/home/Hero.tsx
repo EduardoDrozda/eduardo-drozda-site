@@ -36,9 +36,10 @@ export function Hero({ lang }: { lang: Locale }) {
 
             <p className="type-mono-label text-[11px] leading-[1.7] tracking-[2.5px] text-text-secondary md:text-sm md:tracking-[4px] [text-shadow:0_0_2px_var(--color-bg-void),0_0_10px_var(--color-bg-void),0_0_24px_var(--color-bg-void)]">
               {first} <span className="text-neon-magenta">✦</span> {second}{' '}
-              <span className="text-neon-magenta max-md:hidden">✦ </span>
-              <br className="md:hidden" />
-              {third}
+              {/* No mobile "✦ AI ENGINEER" quebra inteiro para a segunda linha, sem perder a estrela. */}
+              <span className="whitespace-nowrap max-md:block">
+                <span className="text-neon-magenta">✦</span> {third}
+              </span>
             </p>
 
             <h1
@@ -58,11 +59,12 @@ export function Hero({ lang }: { lang: Locale }) {
             </p>
           </div>
 
-          <div className="flex w-full max-w-[350px] gap-2.5 md:w-auto md:max-w-none md:gap-3">
+          {/* Mobile: Ver projetos e Baixar CV em largura total, GitHub + LinkedIn lado a lado; desktop: os quatro na mesma linha. */}
+          <div className="flex w-full max-w-[350px] flex-wrap gap-2.5 md:w-auto md:max-w-none md:flex-nowrap md:gap-3">
             <ButtonLink
               href="#projetos"
               variant="primary"
-              className="flex-1 md:w-[210px] md:flex-none"
+              className="flex-1 whitespace-nowrap max-md:basis-full max-md:px-4 md:w-[210px] md:flex-none"
               data-track="projects_view"
             >
               {ui.actions.viewProjects}
@@ -72,19 +74,18 @@ export function Hero({ lang }: { lang: Locale }) {
               href={profile.resumePdf}
               download={profile.resumeFileName}
               variant="secondary"
-              className="bg-bg-void/85! backdrop-blur-sm md:w-[210px]"
+              className="bg-bg-void/85! whitespace-nowrap backdrop-blur-sm max-md:flex-1 max-md:basis-full max-md:px-4 md:w-[210px]"
               data-track="cv_open"
               aria-label={`${ui.actions.downloadCv} (PDF)`}
             >
-              <span className="md:hidden">CV</span>
-              <span className="max-md:hidden">{ui.actions.downloadCv}</span>
+              {ui.actions.downloadCv}
               <ArrowDown aria-hidden="true" className="arrow-bounce size-4" />
             </ButtonLink>
             <ButtonLink
               href={profile.links.github}
               external
               variant="ghost"
-              className="bg-bg-void/85! backdrop-blur-sm max-md:hidden md:w-[210px]"
+              className="bg-bg-void/85! backdrop-blur-sm max-md:flex-1 max-md:basis-[40%] max-md:px-4 md:w-[210px]"
               data-track="github_open"
             >
               GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -94,7 +95,7 @@ export function Hero({ lang }: { lang: Locale }) {
               href={profile.links.linkedin}
               external
               variant="ghost"
-              className="bg-bg-void/85! backdrop-blur-sm max-md:hidden md:w-[210px]"
+              className="bg-bg-void/85! backdrop-blur-sm max-md:flex-1 max-md:basis-[40%] max-md:px-4 md:w-[210px]"
               data-track="linkedin_open"
             >
               LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -108,8 +109,7 @@ export function Hero({ lang }: { lang: Locale }) {
           href="#sobre"
           className="scroll-cue type-mono-label relative z-10 mx-auto mb-6 flex shrink-0 items-center gap-2.5 rounded-pill bg-bg-void/72 px-4 py-2 text-[10px] text-text-secondary md:mb-8 md:text-xs"
         >
-          <span className="md:hidden">{lang === 'en' ? 'Scroll' : 'Role'}</span>
-          <span className="max-md:hidden">{ui.actions.scroll}</span>
+          {ui.actions.scroll}
           <ArrowDown aria-hidden="true" className="arrow-bounce size-3.5 text-neon-cyan" />
         </a>
       </div>

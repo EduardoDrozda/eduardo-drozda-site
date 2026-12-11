@@ -42,3 +42,22 @@ export function restoreSection(pathname: string): void {
     // valor inválido: mantém a posição atual
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Menu mobile aberto durante a troca de idioma                         */
+/* ------------------------------------------------------------------ */
+
+const MENU_KEY = 'lang-switch-menu';
+/** Só vale para a navegação que acabou de acontecer (evita reabrir o menu numa visita posterior). */
+const MENU_TTL_MS = 5000;
+
+/** Chamado ao trocar o idioma pelo menu mobile: o menu reabre na página do outro idioma. */
+export function rememberMenuOpen(): void {
+  sessionStorage.setItem(MENU_KEY, String(Date.now()));
+}
+
+export function consumeMenuOpen(): boolean {
+  const at = Number(sessionStorage.getItem(MENU_KEY));
+  sessionStorage.removeItem(MENU_KEY);
+  return Number.isFinite(at) && at > 0 && Date.now() - at < MENU_TTL_MS;
+}

@@ -204,12 +204,17 @@ function Floor({ variant }: { variant: SceneVariant }) {
     <div className="rw-floor" style={{ height: g.height }}>
       <svg
         className="rw-grid-vertical"
-        viewBox={`0 0 ${g.width} ${g.height}`}
+        viewBox={`${g.minX} 0 ${g.viewWidth} ${g.height}`}
         preserveAspectRatio="xMidYMin slice"
         aria-hidden="true"
         focusable="false"
       >
-        <path d={g.vertical} />
+        <g>
+          <path d={g.vertical} />
+          <path id={`rw-grid-side-${variant}`} d={g.side} />
+          {/* lado esquerdo: espelho do direito em torno do centro */}
+          <use href={`#rw-grid-side-${variant}`} transform={`matrix(-1 0 0 1 ${g.width} 0)`} />
+        </g>
       </svg>
       {g.horizontal.map((line) => (
         <span

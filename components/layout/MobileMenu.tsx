@@ -2,7 +2,8 @@
 
 import { Menu } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { consumeMenuOpen } from '@/lib/lang-scroll';
 import type { MobileMenuProps } from './MobileMenuPanel';
 
 const loadPanel = () => import('./MobileMenuPanel');
@@ -17,6 +18,16 @@ export function MobileMenu(props: MobileMenuProps) {
   const [requested, setRequested] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const preload = () => void loadPanel();
+
+  // Troca de idioma feita pelo menu: a página do outro idioma monta com o menu já aberto.
+  useEffect(() => {
+    if (!consumeMenuOpen()) return;
+    const frame = requestAnimationFrame(() => {
+      setRequested(true);
+      setOpen(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <>

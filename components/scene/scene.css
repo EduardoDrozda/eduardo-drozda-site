@@ -335,7 +335,8 @@
   filter: drop-shadow(0 0 3px var(--color-neon-cyan));
 }
 
-.rw-grid-vertical path {
+.rw-grid-vertical g {
+  /* herdados pelos paths e pelo espelho (<use>) */
   fill: none;
   stroke: var(--color-neon-cyan);
   stroke-width: 1.4;
@@ -403,6 +404,28 @@
   );
   opacity: 0.22;
   animation: rw-scan var(--duration-scanline-roll) steps(2) infinite;
+  /* Só no céu: sobre o brilho do horizonte e o piso, as scanlines viravam listras horizontais
+     por cima do quadriculado. Some suavemente logo acima do horizonte (altura do piso por variante). */
+  --rw-floor: 220px;
+  mask-image: linear-gradient(
+    to bottom,
+    var(--color-scene-black) calc(100% - var(--rw-floor) - 28px),
+    transparent calc(100% - var(--rw-floor))
+  );
+}
+
+.rw-kind-footer .rw-scanlines {
+  --rw-floor: 130px;
+}
+
+@media (width < 48rem) {
+  .rw-kind-hero .rw-scanlines {
+    --rw-floor: 114px;
+  }
+
+  .rw-kind-footer .rw-scanlines {
+    --rw-floor: 120px;
+  }
 }
 
 @keyframes rw-scan {

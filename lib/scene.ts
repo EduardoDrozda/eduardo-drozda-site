@@ -151,30 +151,62 @@ export function stars(variant: 'hero' | 'hero-m'): { width: number; height: numb
 }
 
 export interface GridSpec {
+  /** x mínimo do viewBox (negativo: o piso se estende além do frame do Figma, para telas largas). */
+  minX: number;
+  /** Largura do viewBox (frame + extensões laterais). */
+  viewWidth: number;
   width: number;
   /** Altura do piso (do horizonte à base). */
   height: number;
+  /** Linhas de perspectiva que saem do ponto de fuga. */
   vertical: string;
+  /**
+   * Linhas laterais extras do lado direito (só fazem sentido com o viewBox estendido, em telas
+   * largas). O lado esquerdo é o espelho (`<use>`), para não dobrar o tamanho do HTML.
+   */
+  side: string;
   /** Linhas horizontais: posição e deslocamento até a posição da próxima (loop sem salto). */
   horizontal: Array<{ y: number; dy: number }>;
 }
 
 const GRID = {
-  hero: { width: 1440, height: 220, spacing: 112, range: 22, n: 11 },
-  'hero-m': { width: 390, height: 114, spacing: 52, range: 14, n: 9 },
-  footer: { width: 1440, height: 130, spacing: 112, range: 22, n: 9 },
-  'footer-m': { width: 390, height: 120, spacing: 52, range: 14, n: 9 },
+  hero: { width: 1440, height: 220, spacing: 112, range: 22, n: 11, bleed: 1200 },
+  'hero-m': { width: 390, height: 114, spacing: 52, range: 14, n: 9, bleed: 300 },
+  footer: { width: 1440, height: 130, spacing: 112, range: 22, n: 9, bleed: 1200 },
+  'footer-m': { width: 390, height: 120, spacing: 52, range: 14, n: 9, bleed: 300 },
 } as const;
+
+/** Espaçamento mínimo (px do viewBox) entre as linhas laterais extras perto do horizonte. */
+const SIDE_MIN_GAP = { desktop: 10, mobile: 7 } as const;
 
 export function grid(variant: SceneVariant): GridSpec {
   const g = GRID[variant];
   const cx = g.width / 2;
+  const at = (k: number) => Number((g.height * Math.pow(k / g.n, 2)).toFixed(2));
   let vertical = '';
   for (let k = -g.range; k <= g.range; k++) vertical += `M${cx} 0L${cx + k * g.spacing} ${g.height}`;
-  const at = (k: number) => Number((g.height * Math.pow(k / g.n, 2)).toFixed(2));
+  let side = '';
+  // Linhas extras para as laterais em telas largas. Não saem do ponto de fuga (embolariam no centro):
+  // cada uma começa na altura em que o espaço entre as vizinhas chega a SIDE_MIN_GAP, como um mipmap
+  // (ímpares mais abaixo; múltiplos de 2, 4, 8… cada vez mais perto do horizonte), até logo acima da
+  // primeira linha horizontal. Assim o quadriculado chega ao horizonte sem milhares de linhas.
+  const minGap = SIDE_MIN_GAP[variant.endsWith('-m') ? 'mobile' : 'desktop'];
+  const tMin = (at(2) / g.height) * 0.8;
+  const reach = cx + g.bleed;
+  const kMax = Math.ceil(reach / (g.spacing * tMin));
+  for (let k = g.range + 1; k <= kMax; k++) {
+    let level = 1;
+    while (k % (level * 2) === 0) level *= 2;
+    const tStart = Math.max(tMin, minGap / (g.spacing * level));
+    const tEnd = Math.min(1, reach / (k * g.spacing));
+    if (tStart >= tEnd) continue;
+    const y0 = Number((g.height * tStart).toFixed(1));
+    const y1 = Number((g.height * tEnd).toFixed(1));
+    side += `M${Math.round(cx + k * g.spacing * tStart)} ${y0}L${Math.round(cx + k * g.spacing * tEnd)} ${y1}`;
+  }
   const horizontal = [];
   for (let k = 2; k <= g.n; k++) horizontal.push({ y: at(k), dy: Number((at(k + 1) - at(k)).toFixed(2)) });
-  return { width: g.width, height: g.height, vertical, horizontal };
+  return { minX: -g.bleed, viewWidth: g.width + 2 * g.bleed, width: g.width, height: g.height, vertical, side, horizontal };
 }
 
 export interface SunSpec {

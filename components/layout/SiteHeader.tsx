@@ -1,6 +1,5 @@
 import { ArrowDown } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
-import { RetrowaveScene } from '@/components/scene/RetrowaveScene';
 import { ButtonLink } from '@/components/ui/Button';
 import { getProfile, getUi } from '@/content';
 import type { Locale } from '@/lib/i18n';
@@ -53,7 +52,6 @@ export function SiteHeader({ lang, alternates, isHome = false }: Props) {
               socials={[
                 { label: 'GitHub', href: profile.links.github, track: 'github_open' as const },
                 { label: 'LinkedIn', href: profile.links.linkedin, track: 'linkedin_open' as const },
-                { label: 'Email', href: `mailto:${profile.email}` },
               ]}
               labels={{
                 open: ui.nav.openMenu,
@@ -72,7 +70,6 @@ export function SiteHeader({ lang, alternates, isHome = false }: Props) {
                   variant="segmented"
                 />
               }
-              decor={<RetrowaveScene kind="footer" />}
             />
           </div>
         </div>

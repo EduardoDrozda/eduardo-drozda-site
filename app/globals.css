@@ -65,3 +65,111 @@
     animation: none;
   }
 }
+
+/*
+ * Menu mobile como "abertura do header": o painel nasce do tamanho da barra do topo (56px) e se
+ * expande para baixo; ao fechar, recolhe até a barra e some. O overlay escurece o hero atrás.
+ * O Radix espera a animação de saída antes de desmontar. Desligado com prefers-reduced-motion.
+ */
+.menu-panel[data-state='open'] {
+  animation: menu-open var(--duration-ui-slow) var(--ease-standard);
+}
+.menu-panel[data-state='closed'] {
+  animation: menu-close var(--duration-ui-base) var(--ease-standard) forwards;
+}
+.menu-panel[data-state='open'] .menu-item {
+  animation: menu-item-in var(--duration-ui-slow) var(--ease-standard) both;
+  animation-delay: calc(120ms + var(--i, 0) * 45ms);
+}
+.menu-overlay[data-state='open'] {
+  animation: menu-fade-in var(--duration-ui-slow) var(--ease-standard);
+}
+.menu-overlay[data-state='closed'] {
+  animation: menu-fade-out var(--duration-ui-base) var(--ease-standard) forwards;
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 calc(100% - 56px) 0 round var(--radius-lg));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-lg));
+  }
+}
+
+@keyframes menu-close {
+  from {
+    clip-path: inset(0 0 0 0 round var(--radius-lg));
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 56px) 0 round var(--radius-lg));
+    opacity: 0;
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel[data-state='open'],
+  .menu-panel[data-state='closed'],
+  .menu-panel[data-state='open'] .menu-item,
+  .menu-overlay[data-state='open'],
+  .menu-overlay[data-state='closed'] {
+    animation: none;
+  }
+}
+
+/*
+ * Barra de rolagem retrowave: trilho escuro e polegar em degradê magenta → ciano.
+ * Chrome/Edge/Safari usam ::-webkit-scrollbar (degradê); o Firefox, as cores padrão (sólidas).
+ * As duas formas não podem coexistir no Chrome (scrollbar-color anularia o degradê).
+ * Celulares com barra sobreposta (iOS e boa parte do Android) mantêm a barra nativa.
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--color-bg-void);
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-bg-void);
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, var(--color-neon-magenta), var(--color-neon-purple), var(--color-neon-cyan));
+}
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(to right, var(--color-neon-magenta), var(--color-neon-purple), var(--color-neon-cyan));
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-neon-magenta) var(--color-bg-void);
+    scrollbar-width: thin;
+  }
+}

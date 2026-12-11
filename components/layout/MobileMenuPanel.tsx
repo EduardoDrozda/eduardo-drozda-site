@@ -3,7 +3,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowDown, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import Link from 'next/link';
-import { useRef, type ReactNode, type RefObject } from 'react';
+import { useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { buttonClass } from '@/components/ui/Button';
 import type { AnalyticsEvent } from '@/lib/analytics';
 import type { NavItem } from '@/lib/nav';
@@ -13,10 +13,10 @@ export interface MobileMenuProps {
   labels: { open: string; close: string; title: string; viewProjects: string; downloadCv: string; newTab: string };
   projectsHref: string;
   resume: { href: string; fileName: string };
+  /** Perfis externos (abrem em nova aba), no mesmo estilo dos botões do hero. */
   socials: Array<{ label: string; href: string; track?: AnalyticsEvent }>;
   logo: ReactNode;
   languageSwitcher: ReactNode;
-  decor: ReactNode;
 }
 
 interface PanelProps extends MobileMenuProps {
@@ -30,7 +30,7 @@ interface PanelProps extends MobileMenuProps {
  * Painel do menu em tela cheia (frame "Menu aberto" do Figma): foco preso, Escape fecha, fundo inerte.
  * Carregado sob demanda pelo `MobileMenu` para o Radix não pesar no carregamento inicial.
  */
-export default function MobileMenuPanel({ items, labels, projectsHref, resume, socials, logo, languageSwitcher, decor, open, onOpenChange, trigger }: PanelProps) {
+export default function MobileMenuPanel({ items, labels, projectsHref, resume, socials, logo, languageSwitcher, open, onOpenChange, trigger }: PanelProps) {
   const target = useRef<string | null>(null);
   const setOpen = onOpenChange;
 
@@ -42,9 +42,12 @@ export default function MobileMenuPanel({ items, labels, projectsHref, resume, s
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
+        {/* O hero continua visível atrás, escurecido. */}
+        <Dialog.Overlay className="menu-overlay fixed inset-0 z-50 bg-bg-void/60 backdrop-blur-[3px]" />
+        {/* "Abertura do header": o painel ocupa a posição da barra do topo e se expande para baixo. */}
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg-void"
+          className="menu-panel fixed inset-x-3 top-3 z-50 flex max-h-[calc(100dvh-24px)] flex-col overflow-y-auto rounded-lg border border-scene-white/9 bg-bg-deep/95 pb-6 shadow-glow-purple-lg backdrop-blur-xl"
           id="menu-mobile"
           onCloseAutoFocus={(event) => {
             const id = target.current;
@@ -55,7 +58,7 @@ export default function MobileMenuPanel({ items, labels, projectsHref, resume, s
           }}
         >
           <Dialog.Title className="sr-only">{labels.title}</Dialog.Title>
-          <div className="mx-3 mt-3 flex h-14 items-center justify-between rounded-lg border border-scene-white/9 bg-bg-deep pr-2 pl-4">
+          <div className="flex h-14 shrink-0 items-center justify-between pr-2 pl-4">
             {logo}
             <Dialog.Close
               aria-label={labels.close}
@@ -65,10 +68,10 @@ export default function MobileMenuPanel({ items, labels, projectsHref, resume, s
             </Dialog.Close>
           </div>
 
-          <nav aria-label={labels.title} className="mx-5 mt-8">
+          <nav aria-label={labels.title} className="mx-5 mt-3">
             <ol>
               {items.map((item, i) => (
-                <li key={item.id} className="border-b border-scene-white/8">
+                <li key={item.id} className="menu-item border-b border-scene-white/8" style={{ '--i': i } as CSSProperties}>
                   <Link
                     href={item.href}
                     onClick={() => go(item.id)}
@@ -96,26 +99,24 @@ export default function MobileMenuPanel({ items, labels, projectsHref, resume, s
             <a href={resume.href} download={resume.fileName} className={buttonClass('secondary', 'w-full')} data-track="cv_open">
               {labels.downloadCv} <ArrowDown aria-hidden="true" className="arrow-bounce size-4" />
             </a>
-            <ul className="type-mono-small flex justify-center gap-5 text-text-secondary">
+            <ul className="flex gap-2.5">
               {socials.map((s) => (
-                <li key={s.label}>
+                <li key={s.label} className="flex flex-1">
                   <a
                     href={s.href}
                     data-track={s.track}
-                    {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-11 items-center gap-1 hover:text-text-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClass('ghost', 'w-full bg-bg-void/85! px-4')}
                   >
-                    {s.label} <ArrowUpRight aria-hidden="true" className="size-3" />
-                    {s.href.startsWith('http') && <span className="sr-only">{labels.newTab}</span>}
+                    {s.label} <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only">{labels.newTab}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div aria-hidden="true" className="relative mt-auto h-[180px] shrink-0">
-            {decor}
-          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
