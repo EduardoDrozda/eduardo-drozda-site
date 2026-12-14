@@ -6,8 +6,6 @@ import { cx } from '@/lib/cx';
 
 interface Props {
   header: ReactNode;
-  /** Linha de resumo mostrada só quando colapsado no mobile. */
-  summary: ReactNode;
   children: ReactNode;
   defaultOpen?: boolean;
   toggleLabel: string;
@@ -26,8 +24,10 @@ const panel =
 /**
  * Card que vira acordeão abaixo de 768px. O conteúdo está sempre no HTML;
  * o estado colapsado só tem efeito no mobile (via CSS), então não há divergência de hidratação.
+ * O espaço entre o cabeçalho e o conteúdo fica dentro do conteúdo (padding), para sumir junto
+ * com ele quando fecha.
  */
-export function MobileCollapsible({ header, summary, children, defaultOpen = false, toggleLabel, className, activeClassName }: Props) {
+export function MobileCollapsible({ header, children, defaultOpen = false, toggleLabel, className, activeClassName }: Props) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   return (
@@ -52,16 +52,6 @@ export function MobileCollapsible({ header, summary, children, defaultOpen = fal
           />
         </button>
       </div>
-      {/* Resumo (só fechado, só no mobile) */}
-      <div
-        className={cx(
-          panel,
-          'md:hidden',
-          'grid-rows-[0fr] opacity-0 invisible group-data-[collapsed=true]:visible group-data-[collapsed=true]:grid-rows-[1fr] group-data-[collapsed=true]:opacity-100',
-        )}
-      >
-        <div className="min-h-0 overflow-hidden">{summary}</div>
-      </div>
       {/* Conteúdo (sempre aberto no desktop) */}
       <div
         id={id}
@@ -72,6 +62,24 @@ export function MobileCollapsible({ header, summary, children, defaultOpen = fal
       >
         <div className="min-h-0 overflow-hidden">{children}</div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Resumo mostrado só com o card fechado, só no mobile. Vai dentro do `header`, logo abaixo do
+ * título (como no Figma), e abre/fecha com a mesma transição do conteúdo.
+ */
+export function CollapsedSummary({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className={cx(
+        panel,
+        'md:hidden',
+        'grid-rows-[0fr] opacity-0 invisible group-data-[collapsed=true]:visible group-data-[collapsed=true]:grid-rows-[1fr] group-data-[collapsed=true]:opacity-100',
+      )}
+    >
+      <div className="min-h-0 overflow-hidden">{children}</div>
     </div>
   );
 }

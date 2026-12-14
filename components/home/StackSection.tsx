@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { getSkillCategories, getUi } from '@/content';
 import { cx } from '@/lib/cx';
 import type { Locale } from '@/lib/i18n';
-import { MobileCollapsible } from './MobileCollapsible';
+import { CollapsedSummary, MobileCollapsible } from './MobileCollapsible';
 
 const TONE: Record<string, { glyph: string; border: string }> = {
   cyan: { glyph: 'border-neon-cyan/50 bg-neon-cyan/10 text-neon-cyan shadow-glow-cyan-md', border: 'max-md:border-neon-cyan/50' },
@@ -30,7 +30,7 @@ export function StackSection({ lang }: { lang: Locale }) {
                 <MobileCollapsible
                   defaultOpen={i === 0}
                   toggleLabel={cat.name}
-                  className="flex h-full flex-col gap-3.5 rounded-xl border border-border-subtle bg-surface-card/85 p-3.5 md:gap-4 md:rounded-2xl md:p-7"
+                  className="flex h-full flex-col rounded-xl border border-border-subtle bg-surface-card/85 p-3.5 md:rounded-2xl md:p-7"
                   activeClassName={tone.border}
                   header={
                     <>
@@ -40,22 +40,25 @@ export function StackSection({ lang }: { lang: Locale }) {
                       >
                         {cat.code}
                       </span>
-                      <h3 className="type-heading-m flex-1 text-text-primary">{cat.name}</h3>
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <h3 className="type-heading-m text-text-primary">{cat.name}</h3>
+                        <CollapsedSummary>
+                          {/* Uma linha só: os nomes ganham reticências, o "+N" fica sempre visível */}
+                          <p className="type-mono-small flex pt-0.5 text-text-muted">
+                            <span className="truncate">{cat.items.slice(0, 2).join(' · ')}</span>
+                            {extra > 0 && <span className="shrink-0 whitespace-pre">{` +${extra}`}</span>}
+                          </p>
+                        </CollapsedSummary>
+                      </div>
                       {cat.core && (
-                        <span className="type-mono-small rounded-pill border border-neon-magenta/40 bg-neon-magenta/8 px-3 py-1.5 text-neon-magenta">
+                        <span className="type-mono-small shrink-0 rounded-pill border border-neon-magenta/40 bg-neon-magenta/8 px-3 py-1.5 text-neon-magenta">
                           {t.core}
                         </span>
                       )}
                     </>
                   }
-                  summary={
-                    <p className="type-mono-small -mt-2 pl-[52px] text-text-muted">
-                      {cat.items.slice(0, 2).join(' · ')}
-                      {extra > 0 && `  +${extra}`}
-                    </p>
-                  }
                 >
-                  <div className="flex flex-col gap-3.5 md:gap-4">
+                  <div className="flex flex-col gap-3.5 pt-3.5 md:gap-4 md:pt-4">
                     <p className="type-body-s text-text-secondary">{cat.description}</p>
                     <ChipList items={cat.items} tone={(j) => (cat.core && j === 0 ? 'cyan' : 'default')} />
                   </div>
