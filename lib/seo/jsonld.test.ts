@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projectSlugs } from '@/content';
+import { contentMeta, projectSlugs } from '@/content';
 import { locales } from '@/lib/i18n';
 import { buildGraph, ids, person, project, serializeJsonLd, type JsonLdPage } from './jsonld';
 
@@ -42,9 +42,9 @@ describe('Person', () => {
       expect(p.address).toEqual({ '@type': 'PostalAddress', addressCountry: 'BR' });
     });
 
-    it(`${lang}: 6 experiências como OrganizationRole, com o papel do PicPay`, () => {
+    it(`${lang}: 7 experiências como OrganizationRole, com o papel do PicPay`, () => {
       const roles = (p.alumniOf as Node[]).filter((n) => n['@type'] === 'OrganizationRole');
-      expect(roles).toHaveLength(6);
+      expect(roles).toHaveLength(7);
       expect(roles.find((r) => (r.alumniOf as { name: string }).name === 'PicPay')).toMatchObject({
         roleName: 'Senior Software Engineer',
         startDate: '2022-06',
@@ -110,7 +110,7 @@ describe('@graph por página', () => {
     it(`${lang}: home tem WebSite, Person e ProfilePage ligados`, () => {
       const nodes = nodesOf(lang, { page: 'home' });
       expect(nodes.map((n) => n['@type'])).toEqual(['WebSite', 'Person', 'ProfilePage']);
-      expect(nodes[2]).toMatchObject({ mainEntity: { '@id': ids.person }, isPartOf: { '@id': ids.website }, dateModified: '2026-12-10' });
+      expect(nodes[2]).toMatchObject({ mainEntity: { '@id': ids.person }, isPartOf: { '@id': ids.website }, dateModified: contentMeta.updatedAt });
     });
   }
 });

@@ -4,10 +4,10 @@ export const profile = {
   name: 'Eduardo Drozda',
   givenName: 'Eduardo',
   familyName: 'Drozda',
-  /** Título profissional por idioma (posicionamento em Java; o PDF em PT de dez/2026 ainda cita .NET). */
+  /** Título profissional por idioma (posicionamento em .NET; os PDFs de dez/2026 usam "Engenheiro de Software Fullstack" / "Fullstack Software Engineer"). */
   headline: l(
-    'Desenvolvedor Full Stack Sênior | Java, Spring Boot e Angular',
-    'Senior Full-Stack Software Engineer | Java, Spring Boot and Angular',
+    'Desenvolvedor Full Stack Sênior | .NET, C#, Node.js e Angular',
+    'Senior Full-Stack Software Engineer | .NET, C#, Node.js and Angular',
   ),
   /** Linha curta do hero (eyebrow). */
   tagline: l(
@@ -16,8 +16,8 @@ export const profile = {
   ),
   /** Resumo em primeira pessoa (sempre exibido logo abaixo do nome): senioridade, país, ano de início, stack e foco. */
   summary: l(
-    'Sou engenheiro de software sênior no Brasil, construo produtos full stack desde 2016 com Angular, React, Node.js e Java. Meu foco é entregar eficiência e qualidade nos projetos em que atuo.',
-    "I'm a senior software engineer in Brazil, building full-stack products since 2016 with Angular, React, Node.js and Java. My focus is delivering efficiency and quality in the projects I work on.",
+    'Sou engenheiro de software sênior no Brasil, construo produtos full stack desde 2016 com Angular, React, Node.js e .NET. Meu foco é entregar eficiência e qualidade nos projetos em que atuo.',
+    "I'm a senior software engineer in Brazil, building full-stack products since 2016 with Angular, React, Node.js and .NET. My focus is delivering efficiency and quality in the projects I work on.",
   ),
   availability: l('Disponível para novos projetos', 'Open to new projects'),
   /** Só o país: a cidade não é divulgada no site (decisão do Eduardo, por privacidade). */
@@ -38,12 +38,12 @@ export const profile = {
   bio: {
     'pt-BR': [
       'Sou Eduardo, engenheiro de software desde 2016, criando produtos para os setores financeiro, varejista, logístico, de saúde e de gestão pública, para marcas como PicPay, Itaú, Casas Bahia e ADIQ.',
-      'Minha base é forte no front-end (Angular, TypeScript, RxJS e NgRx), com back-end em Java/Spring Boot, Node.js (NestJS, Express) e também .NET/C#. Projeto microsserviços, sistemas em tempo real e integrações com Kafka, Redis, Azure e AWS, com qualidade garantida por testes automatizados (Jest, Cypress).',
+      'Minha base é forte no front-end (Angular, TypeScript, RxJS e NgRx), com back-end em .NET/C#, Node.js (NestJS, Express) e também Java/Spring Boot. Projeto microsserviços, sistemas em tempo real e integrações com Kafka, Redis, Azure e AWS, com qualidade garantida por testes automatizados (Jest, Cypress).',
       'Sou referência técnica para a equipe: liderei a adoção de testes automatizados, apoio o crescimento dos desenvolvedores e participo de decisões de produto e arquitetura. Hoje meu foco é arquitetura de software e integração de IA em produtos, conectando decisões técnicas a necessidades reais de operação, atendimento e vendas.',
     ],
     en: [
       "I'm Eduardo, a software engineer since 2016, building products for finance, retail, logistics, healthcare and the public sector, for brands such as PicPay, Itaú, Casas Bahia and ADIQ.",
-      'My foundation is strong on the front end (Angular, TypeScript, RxJS and NgRx), with back ends in Java/Spring Boot, Node.js (NestJS, Express) and also .NET/C#. I design microservices, real-time systems and integrations with Kafka, Redis, Azure and AWS, backed by automated tests (Jest, Cypress).',
+      'My foundation is strong on the front end (Angular, TypeScript, RxJS and NgRx), with back ends in .NET/C#, Node.js (NestJS, Express) and also Java/Spring Boot. I design microservices, real-time systems and integrations with Kafka, Redis, Azure and AWS, backed by automated tests (Jest, Cypress).',
       "I'm a technical reference for the team: I led the adoption of automated testing, support developers' growth and take part in product and architecture decisions. Today I focus on software architecture and bringing AI into products, connecting technical decisions to real operational, support and sales needs.",
     ],
   } satisfies Localized<string[]>,
@@ -72,6 +72,6 @@ export const profile = {
 
 export const metrics = [
   { id: 'years', value: '10+', label: l('Anos de experiência', 'Years of experience') },
-  { id: 'companies', value: '6', label: l('Empresas', 'Companies') },
+  { id: 'companies', value: '7', label: l('Empresas', 'Companies') },
   { id: 'users', value: '50M+', label: l('Usuários impactados', 'Users impacted') },
 ] as const;

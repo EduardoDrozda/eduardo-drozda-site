@@ -111,7 +111,7 @@ Tudo é gerado do conteúdo no build — não há texto de SEO escrito à mão f
 
 - **Metadados** (`lib/seo/metadata.ts`): título e descrição por página e idioma, canonical no host `https://www.eduardodrozda.com`, `hreflang` recíproco (`pt-BR`, `en`, `x-default` → pt-BR), Open Graph, Twitter, ícones e manifest.
 - **Imagens de compartilhamento**: `opengraph-image.tsx` em home, currículo e projetos (PNG 1200×630, estáticas).
-- **Dados estruturados** (`lib/seo/jsonld.ts`): um `@graph` por página com WebSite, Person (6 experiências como `OrganizationRole`, formação, certificações, idiomas, `sameAs`), ProfilePage, projetos (SoftwareApplication; Jaque Rosa como WebSite) e BreadcrumbList. Nenhum telefone é publicado.
+- **Dados estruturados** (`lib/seo/jsonld.ts`): um `@graph` por página com WebSite, Person (7 experiências como `OrganizationRole`, formação, certificações, idiomas, `sameAs`), ProfilePage, projetos (SoftwareApplication; Jaque Rosa como WebSite) e BreadcrumbList. Nenhum telefone é publicado.
 - **Sitemap e robots**: `/sitemap.xml` com as 14 URLs; `/robots.txt` libera todos os robôs, inclusive os de IA (lista em `lib/seo/ai-crawlers.ts`).
 - **Arquivos para IAs**: `/llms.txt` (índice em inglês com links PT/EN e PDFs) e `/llms-full.txt` (perfil completo EN + PT).
 - **Analytics**: Vercel Web Analytics + Speed Insights, sem cookies (dispensa banner). Só são carregados quando o build roda na Vercel. Eventos de CTA via atributo `data-track` (lista fechada em `lib/analytics.ts`), com apenas `lang` e `path`.

@@ -26,12 +26,12 @@ test.describe('páginas de projeto', () => {
 });
 
 test.describe('currículo', () => {
-  test('/cv tem as 6 experiências completas, datas em <time> e FAQ', async ({ page }) => {
+  test('/cv tem as 7 experiências completas, datas em <time> e FAQ', async ({ page }) => {
     await page.goto('/cv');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Eduardo Drozda');
     const items = page.locator('#cv-experience ~ ol > li, section[aria-labelledby="cv-experience"] ol > li');
-    await expect(items).toHaveCount(6);
-    for (let i = 0; i < 6; i++) await expect(items.nth(i).locator('ul li').first()).toBeVisible();
+    await expect(items).toHaveCount(7);
+    for (let i = 0; i < 7; i++) await expect(items.nth(i).locator('ul li').first()).toBeVisible();
     await expect(page.locator('time[datetime="2024-07"]').first()).toBeVisible();
     await expect(page.getByText('Perguntas frequentes')).toBeVisible();
     await expect(page.getByText(/UniPDS/).first()).toBeVisible();

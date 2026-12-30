@@ -7,8 +7,8 @@ const pages = {
   home: {
     title: l('Eduardo Drozda | Engenheiro de Software Full Stack', 'Eduardo Drozda | Full-Stack Software Engineer'),
     description: l(
-      'Sou engenheiro de software sênior no Brasil desde 2016: Angular, React, Node.js e Java, com foco em arquitetura de software e IA aplicada.',
-      "I'm a senior software engineer in Brazil, building since 2016 with Angular, React, Node.js and Java, focused on software architecture and applied AI.",
+      'Sou engenheiro de software sênior no Brasil desde 2016: Angular, React, Node.js e .NET, com foco em arquitetura de software e IA aplicada.',
+      "I'm a senior software engineer in Brazil, building since 2016 with Angular, React, Node.js and .NET, focused on software architecture and applied AI.",
     ),
   },
   cv: {

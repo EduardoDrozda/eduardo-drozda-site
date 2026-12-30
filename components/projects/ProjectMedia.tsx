@@ -4,6 +4,20 @@ import { cx } from '@/lib/cx';
 
 type P = Resolved<Project>;
 
+/** Proporção da janela dos cards da home (classe `aspect-video`). */
+const CARD_ASPECT = 16 / 9;
+
+const CARD_FOCUS = { left: 'object-[left_top]', right: 'object-[right_top]' } as const;
+
+/**
+ * `sizes` da mídia de um card 16:9. Uma imagem mais larga que a janela é ampliada até preencher a altura,
+ * então pede uma fonte proporcionalmente maior, para não perder nitidez.
+ */
+export function cardSizes(image: { width: number; height: number } | undefined, desktopPx: number): string {
+  const fill = image ? Math.max(1, image.width / image.height / CARD_ASPECT) : 1;
+  return `(min-width: 768px) ${Math.ceil(desktopPx * fill)}px, ${Math.ceil(100 * fill)}vw`;
+}
+
 /** Capa decorativa retrowave para projetos sem screenshot (nunca uma imagem falsa de produto). */
 export function ProjectCover({ className }: { className?: string }) {
   return (
@@ -18,19 +32,25 @@ export function ProjectCover({ className }: { className?: string }) {
 }
 
 /**
- * Mídia do projeto dentro de uma "janela de navegador". A área da imagem usa a proporção real do
+ * Mídia do projeto dentro de uma "janela de navegador". Por padrão a área da imagem usa a proporção real do
  * screenshot, então nada é cortado; sem screenshot, a capa decorativa usa 16:10.
+ *
+ * Com `uniform` (cards da home) toda mídia ocupa uma janela 16:9, para os cards terem a mesma altura: a imagem
+ * preenche a janela sem distorcer e o excedente é cortado: embaixo, mantendo o cabeçalho do site, ou nas
+ * laterais, mantendo o lado indicado em `image.focus`.
  */
 export function ProjectMedia({
   project,
   priority,
   sizes,
   className,
+  uniform,
 }: {
   project: P;
   priority?: boolean;
   sizes: string;
   className?: string;
+  uniform?: boolean;
 }) {
   const host = project.url ? new URL(project.url).host.replace(/^www\./, '') + new URL(project.url).pathname.replace(/\/$/, '') : null;
   return (
@@ -44,18 +64,21 @@ export function ProjectMedia({
         </span>
       </div>
       {project.image ? (
-        <div className="relative w-full" style={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}>
+        <div
+          className={cx('relative w-full', uniform && 'aspect-video')}
+          style={uniform ? undefined : { aspectRatio: `${project.image.width} / ${project.image.height}` }}
+        >
           <Image
             src={project.image.src}
             alt={project.image.alt}
             fill
             sizes={sizes}
             {...(priority ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
-            className="object-cover"
+            className={cx('object-cover', uniform && (project.image.focus ? CARD_FOCUS[project.image.focus] : 'object-top'))}
           />
         </div>
       ) : (
-        <ProjectCover className="aspect-[16/10] w-full" />
+        <ProjectCover className={cx('w-full', uniform ? 'aspect-video' : 'aspect-[16/10]')} />
       )}
     </div>
   );

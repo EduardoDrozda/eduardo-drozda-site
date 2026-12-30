@@ -7,7 +7,7 @@ import { cx } from '@/lib/cx';
 import type { Locale } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { clientBadge } from './clientBadge';
-import { ProjectMedia } from './ProjectMedia';
+import { cardSizes, ProjectMedia } from './ProjectMedia';
 
 const HIGHLIGHT_TONES: Record<string, string> = {
   yellow: 'text-sun-yellow text-shadow-neon-yellow',
@@ -89,7 +89,7 @@ export function ProjectsSection({ lang }: { lang: Locale }) {
           {others.map((p) => (
             <li key={p.slug}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-card/85 transition-[border-color,box-shadow,transform] duration-(--duration-ui-slow) ease-standard hover:border-neon-magenta/80 hover:shadow-glow-magenta-lg md:hover:-translate-y-1 motion-reduce:md:hover:translate-y-0 md:rounded-[18px]">
-                <ProjectMedia project={p} sizes="(min-width: 768px) 632px, 100vw" />
+                <ProjectMedia project={p} uniform sizes={cardSizes(p.image, 632)} />
                 <div className="flex flex-1 flex-col gap-3 p-5 md:gap-3.5 md:p-7">
                   <ul className="flex flex-wrap gap-2">
                     <li>

@@ -41,7 +41,7 @@ function CodeCard({ lang, compact }: { lang: Locale; compact?: boolean }) {
           {kw('const')} <span className="text-text-primary">eduardo</span> = {'{'}
           {'\n  '}
           {k('role')}: {str(compact ? 'Software Engineer' : 'Senior Software Engineer')},{'\n  '}
-          {k('core')}: {list(['Angular', 'React', 'Node.js', 'Java'], compact ? 2 : undefined)},{'\n  '}
+          {k('core')}: {list(['Angular', 'React', 'Node.js', '.NET'], compact ? 2 : undefined)},{'\n  '}
           {k('ai')}: {list(compact ? ['Claude Code', 'MCP'] : ['Claude Code', 'MCP', 'Spec-Driven Dev'])},{'\n  '}
           {!compact && (
             <>

@@ -24,7 +24,14 @@ export interface Project {
   /** Ausente quando o projeto não tem endereço público. */
   url?: string;
   /** Ausente quando não há screenshot (usa capa decorativa). */
-  image?: { src: string; width: number; height: number; alt: Localized<string> };
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: Localized<string>;
+    /** Lado mantido quando a janela 16:9 dos cards da home corta as laterais (padrão: centro). */
+    focus?: 'left' | 'right';
+  };
   year?: number;
 }
 
@@ -84,8 +91,8 @@ export const projects: Project[] = [
     kind: 'health',
     tagline: l('App de treino e nutrição assistido por IA', 'AI-assisted workout and nutrition app'),
     role: l(
-      'Desenvolvi o app (mobile e web) e o back-end em microsserviços com Java e Spring Boot na AWS.',
-      'Built the app (mobile and web) and the microservices back end with Java and Spring Boot on AWS.',
+      'Desenvolvi o app (mobile e web) e o back-end em microsserviços com C# e .NET no Microsoft Azure.',
+      'Built the app (mobile and web) and the microservices back end with C# and .NET on Microsoft Azure.',
     ),
     description: l(
       'App em que alunos tiram dúvidas sobre treino e dieta e registram refeições por foto. A IA apoia personal trainers e nutricionistas, que aprovam as orientações antes de chegarem ao aluno.',
@@ -105,8 +112,17 @@ export const projects: Project[] = [
         'Mobile (React Native) and web (React) apps',
       ],
     },
-    stack: ['Java', 'Spring Boot', 'Microservices', 'AWS', 'React', 'React Native'],
+    stack: ['C#', '.NET', 'Microservices', 'Microsoft Azure', 'React', 'React Native'],
     highlightTag: l('IA com aprovação humana', 'Human-approved AI'),
+    image: {
+      src: '/images/projects/sr-maromba-capa.png',
+      width: 1920,
+      height: 1080,
+      alt: l(
+        'Capa do Sr. Maromba: um haltere em forma de bigode sobre fundo laranja, com o slogan “Um parceiro de nutrição e treino que acompanha, lembra e cobra.”',
+        'Sr. Maromba cover: a mustache-shaped dumbbell on an orange background, with the tagline “Um parceiro de nutrição e treino que acompanha, lembra e cobra.”',
+      ),
+    },
   },
   {
     slug: 'intraact',
@@ -186,6 +202,7 @@ export const projects: Project[] = [
       width: 1900,
       height: 908,
       alt: l('Página inicial do Recruta Simples.', 'Recruta Simples home page.'),
+      focus: 'left',
     },
   },
   {

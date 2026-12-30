@@ -10,7 +10,7 @@ const OG_LOCALE: Record<Locale, string> = { 'pt-BR': 'pt_BR', en: 'en_US' };
  * Versão da arte de compartilhamento: WhatsApp e redes guardam a imagem em cache pelo endereço.
  * Mude quando o visual da imagem mudar, para forçar o download da nova.
  */
-export const OG_IMAGE_VERSION = '2';
+export const OG_IMAGE_VERSION = '3';
 
 /** Fábrica única de metadados: canonical no host www, hreflang recíproco, Open Graph e Twitter. */
 export function buildMetadata(lang: Locale, ref: SeoPage): Metadata {

@@ -41,13 +41,13 @@ describe('paridade de idiomas', () => {
 });
 
 describe('perfil e identidade', () => {
-  it('usa o título com posicionamento em Java nos dois idiomas', () => {
-    expect(getProfile('pt-BR').headline).toBe('Desenvolvedor Full Stack Sênior | Java, Spring Boot e Angular');
-    expect(getProfile('en').headline).toBe('Senior Full-Stack Software Engineer | Java, Spring Boot and Angular');
+  it('usa o título com posicionamento em .NET nos dois idiomas', () => {
+    expect(getProfile('pt-BR').headline).toBe('Desenvolvedor Full Stack Sênior | .NET, C#, Node.js e Angular');
+    expect(getProfile('en').headline).toBe('Senior Full-Stack Software Engineer | .NET, C#, Node.js and Angular');
   });
 
   it('tem exatamente as 3 métricas, nesta ordem', () => {
-    expect(getMetrics('pt-BR').map((m) => m.value)).toEqual(['10+', '6', '50M+']);
+    expect(getMetrics('pt-BR').map((m) => m.value)).toEqual(['10+', '7', '50M+']);
     expect(getMetrics('en').map((m) => m.label)).toEqual(['Years of experience', 'Companies', 'Users impacted']);
   });
 
@@ -87,23 +87,24 @@ describe('perfil e identidade', () => {
 });
 
 describe('experiências', () => {
-  it('são as 6 do currículo, da mais recente para a mais antiga', () => {
-    expect(experiences.map((e) => e.id)).toEqual(['fcamara', 'picpay', 'zup', 'objective', 'elotech', 'uds']);
+  it('são as 7 do currículo, da mais recente para a mais antiga', () => {
+    expect(experiences.map((e) => e.id)).toEqual(['fcamara', 'mottu', 'picpay', 'zup', 'objective', 'elotech', 'uds']);
     const starts = experiences.map((e) => e.start);
     expect([...starts].sort().reverse()).toEqual(starts);
   });
 
-  it('não citam Mottu nem Gwcloud', () => {
-    expect(JSON.stringify(rawContent)).not.toMatch(/mottu|gwcloud/i);
+  it('não citam Gwcloud', () => {
+    expect(JSON.stringify(rawContent)).not.toMatch(/gwcloud/i);
   });
 
   it('calculam períodos e durações como o LinkedIn', () => {
     const exp = getExperiences('pt-BR');
-    expect(exp[0]).toMatchObject({ period: 'JUL 2024 – AGO 2026', duration: '2 anos e 2 meses' });
-    expect(exp[2]?.duration).toBe('2 anos e 1 mês');
-    expect(exp[3]?.duration).toBe('1 ano');
-    expect(exp[5]?.duration).toBe('1 ano e 5 meses');
-    expect(getExperiences('en')[0]?.period).toBe('JUL 2024 – AUG 2026');
+    expect(exp[0]).toMatchObject({ period: 'JUL 2025 – AGO 2026', duration: '1 ano e 2 meses' });
+    expect(exp[1]).toMatchObject({ period: 'JUL 2024 – JUL 2025', duration: '1 ano e 1 mês' });
+    expect(exp[3]?.duration).toBe('2 anos e 1 mês');
+    expect(exp[4]?.duration).toBe('1 ano');
+    expect(exp[6]?.duration).toBe('1 ano e 5 meses');
+    expect(getExperiences('en')[0]?.period).toBe('JUL 2025 – AUG 2026');
   });
 });
 
@@ -122,18 +123,18 @@ describe('projetos', () => {
     }
   });
 
-  it('usam as stacks informadas (Sr. Maromba corrigido em relação aos PDFs)', () => {
+  it('usam as stacks informadas (Sr. Maromba em C# e .NET)', () => {
     const stack = (slug: string) => pt.find((p) => p.slug === slug)?.stack ?? [];
     expect(stack('scalare-orbit')).toEqual(expect.arrayContaining(['Node.js', 'TypeScript', 'LangGraph', 'DeepSeek']));
-    expect(stack('sr-maromba')).toEqual(['Java', 'Spring Boot', 'Microservices', 'AWS', 'React', 'React Native']);
+    expect(stack('sr-maromba')).toEqual(['C#', '.NET', 'Microservices', 'Microsoft Azure', 'React', 'React Native']);
     expect(stack('recruta-simples')).toEqual(expect.arrayContaining(['AWS', 'WhatsApp']));
     expect(stack('intraact')).toEqual(expect.arrayContaining(['Angular', 'NestJS', '.NET', 'Python', 'OMR']));
   });
 
-  it('Sr. Maromba não tem URL nem screenshot inventados', () => {
+  it('Sr. Maromba não tem URL inventada e usa a capa do projeto', () => {
     const mr = pt.find((p) => p.slug === 'sr-maromba');
     expect(mr?.url).toBeUndefined();
-    expect(mr?.image).toBeUndefined();
+    expect(mr?.image).toMatchObject({ src: '/images/projects/sr-maromba-capa.png', width: 1920, height: 1080 });
   });
 });
 

@@ -16,5 +16,5 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const { lang } = await params;
   const l = isLocale(lang) ? lang : 'pt-BR';
   const profile = getProfile(l);
-  return renderOgImage({ kicker: profile.tagline.replaceAll('✦', '·'), title: profile.headline, subtitle: profile.availability });
+  return renderOgImage({ kicker: profile.tagline.replaceAll('✦', '·'), title: profile.headline });
 }

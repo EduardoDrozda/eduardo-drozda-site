@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     company: 'FCamara',
     clients: ['Casas Bahia'],
     role: 'Senior Frontend Engineer',
-    start: '2024-07',
+    start: '2025-07',
     end: '2026-08',
     context: l(
       'Times de tecnologia da Casas Bahia (900+ lojas): vendas presenciais e remotas, prospecção de clientes e atendimento digital com IA.',
@@ -28,19 +28,48 @@ export const experiences: Experience[] = [
     ),
     highlights: {
       'pt-BR': [
-        'Vendedor Online: evoluí a plataforma de vendas dentro e fora das lojas, gestão de carteiras e pós-venda com Angular e Java/Spring, em Microsoft Azure.',
+        'Vendedor Online: evoluí a plataforma de vendas dentro e fora das lojas, gestão de carteiras e pós-venda com Angular e Java/Spring, em Microsoft Azure e Azure DevOps.',
         'Plataforma de leads: criei, com Angular Signals e Java/Spring, a ferramenta que mostra leads e possíveis motivos de abandono de compra, dando contexto para os vendedores retomarem a conversa.',
         'Vende Mais: contribuí para a busca inteligente e os chatbots com IA que apoiam o processo de venda.',
         'Chama no Zap: canal de suporte durante a compra no e-commerce, feito com React e ASP.NET.',
       ],
       en: [
-        'Vendedor Online: enhanced the in-store and remote sales platform, customer portfolio management and post-sales workflows with Angular and Java/Spring on Microsoft Azure.',
+        'Vendedor Online: enhanced the in-store and remote sales platform, customer portfolio management and post-sales workflows with Angular and Java/Spring on Microsoft Azure and Azure DevOps.',
         'Leads platform: built, with Angular Signals and Java/Spring, a tool that surfaces leads and possible reasons for abandoned purchases, giving sales associates context for follow-up.',
         'Vende Mais: contributed to the intelligent search and AI chatbots that support the sales process.',
         'Chama no Zap: customer support channel during e-commerce purchases, built with React and ASP.NET.',
       ],
     },
-    stack: ['Angular', 'Angular Signals', 'Java', 'Spring', 'React', 'ASP.NET', 'Microsoft Azure', 'Chatbots'],
+    stack: ['Angular', 'Angular Signals', 'Java', 'Spring', 'React', 'ASP.NET', 'Microsoft Azure', 'Azure DevOps', 'Chatbots'],
+  },
+  {
+    id: 'mottu',
+    company: 'Mottu',
+    clients: [],
+    role: 'Senior Software Engineer',
+    start: '2024-07',
+    end: '2025-07',
+    context: l(
+      'Entregas, pagamentos e comissionamento: o Mottu Entregas tinha 2 mil+ lojistas cadastrados em jun/2024 e chegou a 1 milhão de entregas mensais em fev/2025.',
+      'Deliveries, payments and commissions: Mottu Entregas had 2,000+ registered merchants in Jun 2024 and reached 1 million monthly deliveries in Feb 2025.',
+    ),
+    highlights: {
+      'pt-BR': [
+        'Comissionamento de influenciadores: liderei tecnicamente e desenvolvi integralmente, desde o início do projeto, a plataforma que gerencia comissões de contratos originados por indicações, com Angular e C#/.NET 9.',
+        'Mottu Entregas: evoluí a plataforma com interfaces e integrações em Angular, Node.js/NestJS, geolocalização e WebSockets para rastrear motoristas em tempo real em São Paulo e outras regiões.',
+        'Integrei BFFs em NestJS a microsserviços C#/.NET Core numa arquitetura distribuída orientada a eventos, com Redis, RabbitMQ, gRPC e Microsoft Azure.',
+        'Core de pagamentos: desenvolvi microsserviços em C#/.NET Core responsáveis pelo processamento e gerenciamento de boletos.',
+        'Dashboard corporativo: contribuí para o novo dashboard, com serviços .NET Core e NestJS e arquitetura de microfrontends em Angular.',
+      ],
+      en: [
+        'Influencer commissions: technically led and fully developed, from the start of the project, the platform that manages commissions on referral-originated contracts, with Angular and C#/.NET 9.',
+        'Mottu Entregas: enhanced the platform with interfaces and integrations in Angular, Node.js/NestJS, geolocation and WebSockets to track drivers in real time in São Paulo and other regions.',
+        'Integrated NestJS BFFs with C#/.NET Core microservices in a distributed, event-driven architecture using Redis, RabbitMQ, gRPC and Microsoft Azure.',
+        'Payments core: built C#/.NET Core microservices responsible for processing and managing boletos (Brazilian bank slips).',
+        'Corporate dashboard: contributed to the new dashboard, with .NET Core and NestJS services and an Angular microfrontend architecture.',
+      ],
+    },
+    stack: ['C#', '.NET Core', 'Angular', 'Node.js', 'NestJS', 'WebSockets', 'gRPC', 'RabbitMQ', 'Redis', 'Microfrontends', 'Microsoft Azure'],
   },
   {
     id: 'picpay',

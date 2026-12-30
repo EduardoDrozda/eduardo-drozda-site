@@ -8,7 +8,7 @@ describe('FAQ do currículo', () => {
     expect(text).toContain('2016');
     expect(text).toContain(profile.location.country);
     expect(text).toContain(profile.email);
-    expect(text).not.toMatch(/mottu|gwcloud/i);
+    expect(text).not.toMatch(/gwcloud/i);
     expect(getFaq(lang)).toHaveLength(6);
   });
 });

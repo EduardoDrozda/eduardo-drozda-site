@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { ChipList } from '@/components/ui/Chip';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -11,6 +11,10 @@ import { routes } from '@/lib/routes';
 import { TimelineDetails } from './TimelineDetails';
 
 const DETAILED_ON_MOBILE = 3;
+
+/** Tecnologias centrais ganham destaque ciano na linha de stack: as desta lista, mais as famílias Angular e .NET. */
+const CORE_STACK = new Set(['Node.js', 'NestJS', 'Express', 'TypeScript', 'C#']);
+const isCoreStack = (item: string) => CORE_STACK.has(item) || /^Angular\b/.test(item) || item.includes('.NET');
 
 export function ExperienceSection({ lang }: { lang: Locale }) {
   const experiences = getExperiences(lang);
@@ -80,7 +84,14 @@ export function ExperienceSection({ lang }: { lang: Locale }) {
                         </li>
                       ))}
                     </ul>
-                    <p className="type-mono-small text-text-muted">{exp.stack.join(' · ')}</p>
+                    <p className="type-mono-small text-text-muted">
+                      {exp.stack.map((item, j) => (
+                        <Fragment key={item}>
+                          {j > 0 && ' · '}
+                          <span className={isCoreStack(item) ? 'text-neon-cyan' : undefined}>{item}</span>
+                        </Fragment>
+                      ))}
+                    </p>
                   </article>
                 </li>
               );

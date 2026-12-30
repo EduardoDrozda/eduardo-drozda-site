@@ -7,7 +7,7 @@ test.describe('home sem JavaScript', () => {
     expect(h1s).toHaveLength(1);
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]!.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     expect(h1).toBe('Eduardo Drozda');
-    expect(html).toContain('Sou engenheiro de software sênior no Brasil, construo produtos full stack desde 2016 com Angular, React, Node.js e Java. Meu foco é entregar eficiência e qualidade nos projetos em que atuo.');
+    expect(html).toContain('Sou engenheiro de software sênior no Brasil, construo produtos full stack desde 2016 com Angular, React, Node.js e .NET. Meu foco é entregar eficiência e qualidade nos projetos em que atuo.');
     expect(html).not.toMatch(/Maringá|Paraná/);
     for (const id of ['sobre', 'ia', 'stack', 'projetos', 'experiencia', 'contato']) expect(html).toContain(`id="${id}"`);
   });
@@ -36,6 +36,34 @@ test.describe('seções', () => {
       for (const b of boxes) {
         expect(Math.round(b.width)).toBe(Math.round(boxes[0]!.width));
         expect(Math.round(b.height)).toBe(Math.round(boxes[0]!.height));
+      }
+    });
+  }
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`cards de projeto: mídias com a mesma altura, sem ampliar a imagem, em ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      const images = page.locator('#projetos ul.reveal').first().locator(':scope > li img');
+      await expect(images).toHaveCount(4);
+      for (const img of await images.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      }
+      const media = await images.evaluateAll((els) =>
+        (els as HTMLImageElement[]).map((el) => {
+          const box = el.getBoundingClientRect();
+          // naturalWidth/Height seguem o `sizes` pedido; com object-cover a escala é a maior entre largura e altura.
+          // Acima de 1, o navegador teria pedido uma fonte menor que a área exibida (imagem ampliada, sem nitidez).
+          return { height: Math.round(box.height), scale: Math.max(box.width / el.naturalWidth, box.height / el.naturalHeight) };
+        }),
+      );
+      for (const m of media) {
+        expect(m.height).toBe(media[0]!.height);
+        expect(m.scale).toBeLessThanOrEqual(1.01);
       }
     });
   }
@@ -94,11 +122,11 @@ test.describe('seções', () => {
     await expect(page).toHaveURL(/\/en\/projects\/scalare-orbit$/);
   });
 
-  test('Sr. Maromba usa capa decorativa, sem imagem', async ({ page }) => {
+  test('Sr. Maromba mostra a capa do projeto no lugar da capa decorativa', async ({ page }) => {
     await page.goto('/');
     const card = page.locator('#projetos li').filter({ hasText: 'Sr. Maromba' });
-    await expect(card.locator('img')).toHaveCount(0);
-    await expect(card.locator('[aria-hidden="true"].isolate')).toHaveCount(1);
+    await expect(card.locator('img')).toHaveCount(1);
+    await expect(card.locator('[aria-hidden="true"].isolate')).toHaveCount(0);
   });
 
   test('contato: mailto e links externos seguros', async ({ page }) => {

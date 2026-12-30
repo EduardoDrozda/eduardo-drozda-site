@@ -12,10 +12,10 @@ describe('ProjectPage', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
-  it('Sr. Maromba não tem link externo nem screenshot', () => {
+  it('Sr. Maromba não tem link externo e mostra a capa do projeto', () => {
     const { container } = render(<ProjectPage lang="pt-BR" slug="sr-maromba" />);
     expect(screen.queryByRole('link', { name: /acessar o projeto/i })).not.toBeInTheDocument();
-    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('alt', expect.stringContaining('Capa do Sr. Maromba'));
     expect(screen.getByText('Projeto sem endereço público.')).toBeInTheDocument();
   });
 

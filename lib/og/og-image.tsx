@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
-import { grid, sun } from '@/lib/scene';
+import { grid, mountainPaths, sun } from '@/lib/scene';
 import { tokens } from '@/tokens/tokens.generated';
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -34,13 +34,32 @@ function gridSvg(width: number, height: number) {
   );
 }
 
+/**
+ * Montanhas wireframe do hero (mesma geometria e cores do site), recortadas em torno do ponto de fuga.
+ * `scale` é o tamanho do desenho em relação ao frame do hero; os traços mantêm a espessura que têm no site.
+ */
+function mountainsSvg(width: number, scale: number) {
+  const m = mountainPaths('hero');
+  const height = Math.ceil(m.height * scale);
+  const viewWidth = width / scale;
+  const minX = m.minX + m.width / 2 - viewWidth / 2;
+  const fill = m.fill.map((d) => `<path d="${d}" fill="url(#f)"/>`).join('');
+  const wire = `fill="none" stroke-linecap="round"`;
+  return {
+    height,
+    src: svg(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${minX} 0 ${viewWidth} ${m.height}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c['scene-mountain-top']}"/><stop offset="1" stop-color="${c['scene-mountain-bottom']}"/></linearGradient><filter id="glow" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="${1.5 / scale}" flood-color="${c['neon-magenta']}"/></filter></defs>${fill}<path d="${m.dim}" ${wire} stroke="${c['neon-purple']}" stroke-width="${1 / scale}" opacity="0.75"/><path d="${m.bright}" ${wire} stroke="${c['neon-magenta']}" stroke-width="${1.6 / scale}" filter="url(#glow)"/></svg>`,
+    ),
+  };
+}
+
 export interface OgContent {
   kicker: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
 }
 
-/** Imagem de compartilhamento no tema Retrowave v2 (nome em cromado, sol listrado, grid). */
+/** Imagem de compartilhamento no tema Retrowave v2 (nome em cromado, sol listrado, montanhas, grid). */
 export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
   const [vcr, groteskMedium, groteskBold] = await Promise.all([
     font('VCR_OSD_Mono.ttf'),
@@ -55,6 +74,8 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
   const sunLeft = (OG_SIZE.width - sunSize) / 2;
   const sunTop = horizon - sunVisible;
   const glow = sunSize * 2.1;
+  // Montanhas na mesma proporção que têm em relação ao sol no hero do site.
+  const mountains = mountainsSvg(OG_SIZE.width, sunSize / sun('hero').size);
 
   return new ImageResponse(
     (
@@ -82,6 +103,9 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={sunSvg()} width={sunSize} height={sunSize} alt="" style={{ position: 'absolute', left: sunLeft, top: sunTop }} />
+        {/* montanhas na frente das bordas do sol, com a base no horizonte */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={mountains.src} width={OG_SIZE.width} height={mountains.height} alt="" style={{ position: 'absolute', left: 0, top: horizon - mountains.height }} />
         {/* névoa neon sobre o horizonte */}
         <div
           style={{
@@ -153,7 +177,9 @@ export async function renderOgImage({ kicker, title, subtitle }: OgContent) {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, color: c['text-secondary'], lineHeight: 1.35, maxWidth: 860 }}>{subtitle}</div>
+          {subtitle ? (
+            <div style={{ fontSize: 24, fontWeight: 500, color: c['text-secondary'], lineHeight: 1.35, maxWidth: 860 }}>{subtitle}</div>
+          ) : null}
         </div>
       </div>
     ),
